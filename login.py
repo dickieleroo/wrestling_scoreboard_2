@@ -3,7 +3,7 @@
 
 This repository's logs are public, so only tags, classes and link shapes are printed, never page text.
 """
-import http.cookiejar, os, re, sys, urllib.parse, urllib.request
+import html, http.cookiejar, os, re, sys, urllib.parse, urllib.request
 from html.parser import HTMLParser
 
 SITE = os.environ.get("DTB_SITE", "https://wwe.dropthebelt.com")
@@ -29,9 +29,10 @@ def get(web, path):
 
 
 def shape(link):
-    """'/Team/Details/27714?x=y' -> '/Team/Details/*'"""
+    """'/Team/Details/27714?x=y' -> '/Team/Details/*'. Only known page names are kept."""
+    known = {"team", "league", "wrestler", "profile", "details", "listbyleague", "draft", "trade", "results"}
     parts = urllib.parse.urlsplit(link).path.split("/")
-    return "/".join(parts[:3] + ["*"] * len(parts[3:]))
+    return "/".join(p if not p or p.lower() in known else "*" for p in parts)
 
 
 class Outline(HTMLParser):
@@ -69,10 +70,28 @@ def outline(page):
     return "\n".join(o.lines)
 
 
+def labels(page):
+    """The wording around teams and moves. Team and wrestler names are public on the scoreboard; members are not."""
+    def text(m):
+        return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", m)).split())
+    main = page[page.find("teambox"):].split("story-comments")[0]
+    main = re.sub(r'(?is)<a[^>]*href="/profile/.*?</a>', "(member)", main)
+    main = re.sub(r"(?is)<p\b.*?</p>", "", main)
+    found = []
+    for tag, body in re.findall(r"(?is)<(h[1-6]|th|td|li)\b[^>]*>(.*?)</\1>", main):
+        line = f"{tag}: {text(body)[:160]}"
+        if line not in found:
+            found.append(line)
+    return found[:60]
+
+
 if __name__ == "__main__":
     web = login()
     league = get(web, LEAGUE)
     print("LEAGUE PAGE\n" + outline(league))
+    print("LABELS")
+    for label in labels(league):
+        print(label)
     team = re.search(r'href="(/Team/Details/\d+)"', league, re.I)
     if team:
         print("TEAM PAGE\n" + outline(get(web, team[1])))

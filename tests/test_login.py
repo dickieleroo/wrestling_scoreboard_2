@@ -55,7 +55,13 @@ class Tests(unittest.TestCase):
         out = login.outline(PAGE)
         for private in ("Secret", "27714", "1,250", "hidden"):
             self.assertNotIn(private, out)
+        self.assertNotIn("Someone", login.outline('<a href="/profile/Someone">x</a>'))
         self.assertIn("a  /Team/Details/*", out)
+
+
+    def test_labels_hide_members(self):
+        page = '<div class="teambox"><h4>1. Team</h4><p>Owner: <a href="/profile/Someone">Someone</a></p><li><a href="/profile/Someone">Someone</a> traded</li>'
+        self.assertNotIn("Someone", "".join(login.labels(page)))
 
 
 if __name__ == "__main__":
