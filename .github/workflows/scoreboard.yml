@@ -3,8 +3,12 @@ on:
   push:
     branches: [main]
   schedule:
-    # Hourly through show nights in US Pacific time, plus a midday check for corrections
-    - cron: "17 0-8,20 * * *"
+    # Times are UTC. 10:03 PM Pacific on Friday, Saturday and Monday is the next day in UTC:
+    # 06:03 in winter, 05:03 once the clocks change in March. The other one is a harmless extra.
+    - cron: "3 5,6 * * 0,2,6"
+    # Hourly every evening, for Sunday events and shows finalized after 10 PM,
+    # plus a midday check for corrections
+    - cron: "33 0-8,20 * * *"
   workflow_dispatch:
 permissions:
   contents: write
