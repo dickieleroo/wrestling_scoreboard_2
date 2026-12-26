@@ -9,6 +9,47 @@
   "end": "2027-04-11",
   "champion": "Mindy"
  },
- "teams": [],
+ "teams": [
+  {
+   "name": "Tim",
+   "roster": [],
+   "points": 0
+  },
+  {
+   "name": "Crosby",
+   "roster": [],
+   "points": 0
+  },
+  {
+   "name": "Mindy",
+   "roster": [],
+   "points": 0
+  },
+  {
+   "name": "Zach",
+   "roster": [],
+   "points": 0
+  },
+  {
+   "name": "Aaron",
+   "roster": [],
+   "points": 0
+  },
+  {
+   "name": "Ian",
+   "roster": [],
+   "points": 0
+  },
+  {
+   "name": "Duke",
+   "roster": [],
+   "points": 0
+  },
+  {
+   "name": "Eartha & Elden",
+   "roster": [],
+   "points": 0
+  }
+ ],
  "shows": []
 }
