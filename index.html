@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wrestling league scoreboard</title>
-<meta name="claude:search" content="A retro arcade-style scoreboard for a fantasy wrestling league. Shows current standings, the points each team scored on every show, and team rosters. Opens on a pixel-art wrestling match, then a log in button leads to the scores. Counts down to the draft before the season starts. Styled like a late 80s or early 90s wrestling video game.">
+<meta name="claude:search" content="A retro arcade-style scoreboard for a fantasy wrestling league. Shows current standings, the points each team scored on every show, and team rosters. Press start opens a pixel-art wrestling match with 8-bit music and a ring bell, then a log in button leads to the scores. Counts down to the draft before the season starts. Styled like a late 80s or early 90s wrestling video game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <style>
 :root{color-scheme:dark;--mat:#1626a8;--deep:#0a0f52;--ink:#fff;--gold:#ffd91a;--red:#e8112d}
@@ -44,14 +44,16 @@ details ul{list-style:none;margin:0;padding:0 12px 16px 24px}li{display:flex;jus
 #call{position:absolute;inset:9% 0 auto;font-size:clamp(20px,6vw,54px);color:var(--gold);text-shadow:4px 4px 0 var(--red);margin:0}
 #act{min-height:92px;display:grid;justify-items:center;align-content:start;gap:8px}
 button{font:inherit;color:var(--ink);background:none;border:0;text-decoration:underline;min-height:44px;padding:0 16px;cursor:pointer}
-#login{font:20px/1 "Press Start 2P","Courier New",monospace;text-decoration:none;color:#0a0f52;background:var(--gold);padding:18px 28px;box-shadow:0 6px 0 #a86f00}
-#login:active{transform:translateY(4px);box-shadow:0 2px 0 #a86f00}
+#sound{position:fixed;right:8px;bottom:8px;z-index:2;background:var(--deep);border:2px solid #fff;text-decoration:none}
+#login,#start{font:20px/1 "Press Start 2P","Courier New",monospace;text-decoration:none;color:#0a0f52;background:var(--gold);padding:18px 28px;box-shadow:0 6px 0 #a86f00}
+#login:active,#start:active{transform:translateY(4px);box-shadow:0 2px 0 #a86f00}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style></head><body>
+<button id="sound" aria-pressed="true">Sound on</button>
 <section id="intro">
 <h1>League scoreboard</h1>
 <div id="ring"><canvas id="cv" width="240" height="150" role="img" aria-label="Pixel-art match: a wrestler in pink and black throws a long-haired blond wrestler in white and red, then pins him for a three count"></canvas><p id="call" class="big" aria-hidden="true"></p></div>
-<div id="act"><button id="login" hidden>Log in</button><span id="nopass" hidden>No password needed</span><button id="skip">Skip the match</button></div>
+<div id="act"><button id="start">Press start</button><button id="login" hidden>Log in</button><span id="nopass" hidden>No password needed</span><button id="skip" hidden>Skip the match</button></div>
 </section>
 <div id="app" hidden>
 <div id="demo" hidden>Demo with made-up teams and scores. <a href="#scores">Back to the real league</a></div>
@@ -117,6 +119,48 @@ async function load(){
   }
 }
 
+// Sound, made in the browser. It can only start from a click, so nothing here runs before one.
+let ac=null, out, tune, timer=0, on=true;
+try{on=localStorage.sound!=='off'}catch{}
+function audio(){
+  if(!ac){ac=new AudioContext();out=ac.createGain();out.gain.value=on?.5:0;out.connect(ac.destination)}
+  if(ac.state!=='running')ac.resume().catch(()=>{});
+}
+function note(to,type,f,t,len,vol,slide){
+  const o=ac.createOscillator(), v=ac.createGain(); o.type=type; o.frequency.setValueAtTime(f,t);
+  if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+len);
+  v.gain.setValueAtTime(vol,t); v.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(v).connect(to); o.start(t); o.stop(t+len);
+}
+function bell(){try{audio();for(let i=0;i<3;i++)[[1,.4],[2.76,.22],[5.4,.12]].forEach(([m,v])=>note(out,'sine',830*m,ac.currentTime+.03+i*.24,1.5/Math.sqrt(m),v))}catch(e){console.error(e)}}
+// Eight bars of eight notes, as MIDI numbers. 0 is a rest.
+const LEAD=[76,0,79,76,83,0,81,79, 76,0,79,76,84,0,83,79, 78,0,81,78,86,0,84,81, 83,0,79,0,76,0,0,0,
+ 76,76,0,79,81,0,79,76, 79,79,0,83,86,0,83,79, 78,78,0,81,86,0,81,78, 75,0,78,0,83,82,83,0], ROOT=[40,36,38,40,40,43,38,35];
+const hz=m=>440*2**((m-69)/12), STEP=.19;
+function hush(fade=.05){clearInterval(timer);timer=0;if(tune){tune.gain.setTargetAtTime(0,ac.currentTime,fade);tune=null}}
+// loops: how many times through the tune, or endless when left out
+function music(loops=Infinity){try{
+  audio(); hush();
+  const g=tune=ac.createGain(); g.gain.value=.5; g.connect(out);
+  const noise=ac.createBuffer(1,2205,22050), d=noise.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+  let n=0, t=ac.currentTime+.75;
+  const fill=()=>{
+    for(;t<ac.currentTime+.4;n++,t+=STEP){
+      if(n>=64*loops){clearInterval(timer);return}
+      const i=n%64, k=n%8, m=LEAD[i], b=ROOT[i>>3];
+      if(m){note(g,'square',hz(m),t,.2,.16);note(g,'square',hz(m-12),t,.14,.06)}
+      note(g,'triangle',hz(k%2?b+12:b),t,.18,.5);
+      if(k%4==0)note(g,'sine',150,t,.12,.7,45);
+      const s=ac.createBufferSource(), v=ac.createGain(); s.buffer=noise; s.playbackRate.value=k%4==2?1:3; v.gain.value=k%4==2?.3:.07; s.connect(v).connect(g); s.start(t);
+    }
+  };
+  fill(); timer=setInterval(fill,100);
+}catch(e){console.error(e)}}
+function label(){$('sound').textContent=on?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(on))}
+$('sound').onclick=()=>{on=!on;label();if(ac)out.gain.setTargetAtTime(on?.5:0,ac.currentTime,.02);try{localStorage.sound=on?'on':'off'}catch{}};
+document.addEventListener('visibilitychange',()=>{if(ac)(document.hidden?ac.suspend():ac.resume()).catch(()=>{})});
+label();
+
 // Opening match. Angles are in radians: 0 points down, positive swings toward the way the wrestler faces.
 const cv=$('cv'), g=cv.getContext('2d'), FLOOR=126, END=6.4, still=matchMedia('(prefers-reduced-motion:reduce)');
 const PINK={skin:'#d99a6c',hair:'#2a1710',top:'#17131c',trim:'#ff4fa3',leg:'#ff4fa3',stripe:'#17131c',boot:'#17131c'};
@@ -169,14 +213,19 @@ function draw(t){
 let t0=0, raf=0;
 function ready(){const f=document.activeElement===$('skip');$('login').hidden=$('nopass').hidden=false;$('skip').hidden=true;if(f)$('login').focus()}
 function frame(now){t0||=now;const t=Math.floor((now-t0)/1000*15)/15;draw(Math.min(t,END));if(t<END)raf=requestAnimationFrame(frame);else ready()}
-function play(){cancelAnimationFrame(raf);t0=0;$('login').hidden=$('nopass').hidden=true;$('skip').hidden=false;if(still.matches){draw(END);ready()}else raf=requestAnimationFrame(frame)}
+function poster(){cancelAnimationFrame(raf);$('login').hidden=$('nopass').hidden=$('skip').hidden=true;$('start').hidden=false;draw(0);$('call').textContent=''}
+$('start').onclick=()=>{
+  bell(); music();
+  t0=0; $('start').hidden=true; $('skip').hidden=false; $('skip').focus();
+  if(still.matches){draw(END);ready()}else raf=requestAnimationFrame(frame);
+};
 $('skip').onclick=()=>{cancelAnimationFrame(raf);draw(END);ready()};
-$('login').onclick=()=>{location.hash='scores'};
+$('login').onclick=()=>{bell(); music(1); location.hash='scores'};
 
 const inside=()=>['#scores','#demo'].includes(location.hash);
 function route(){
   $('intro').hidden=inside(); $('app').hidden=!inside(); scrollTo(0,0);
-  if(inside()){cancelAnimationFrame(raf);load()}else play();
+  if(inside()){cancelAnimationFrame(raf);load()}else{hush();poster()}
 }
 addEventListener('hashchange',route); route(); setInterval(()=>inside()&&load(),3e5); setInterval(tick,1000);
 }</script></body></html>

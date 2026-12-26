@@ -34,7 +34,7 @@ show date that counts for the team, `from` is the first:
     python3 -m http.server     # then open http://localhost:8000
     python3 -m unittest discover tests
 
-The page opens on a short match, then Log in goes to `#scores` and reloads the
+Press start rings the bell and plays the tune and a short match, then Log in goes to `#scores` and reloads the
 latest saved scores. Log in is only a button: there are no accounts, and it does
 not make `update.py` run.
 
