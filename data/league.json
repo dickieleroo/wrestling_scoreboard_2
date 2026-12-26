@@ -11,27 +11,12 @@
  },
  "teams": [
   {
-   "name": "Tim",
-   "roster": [],
-   "points": 0
-  },
-  {
-   "name": "Crosby",
-   "roster": [],
-   "points": 0
-  },
-  {
-   "name": "Mindy",
-   "roster": [],
-   "points": 0
-  },
-  {
    "name": "Zach",
    "roster": [],
    "points": 0
   },
   {
-   "name": "Aaron",
+   "name": "Aileen",
    "roster": [],
    "points": 0
   },
@@ -41,12 +26,32 @@
    "points": 0
   },
   {
-   "name": "Duke",
+   "name": "Mindy",
    "roster": [],
    "points": 0
   },
   {
    "name": "Eartha & Elden",
+   "roster": [],
+   "points": 0
+  },
+  {
+   "name": "Crosby",
+   "roster": [],
+   "points": 0
+  },
+  {
+   "name": "Duke",
+   "roster": [],
+   "points": 0
+  },
+  {
+   "name": "Tim",
+   "roster": [],
+   "points": 0
+  },
+  {
+   "name": "Aaron",
    "roster": [],
    "points": 0
   }

@@ -10,32 +10,14 @@
  },
  "teams": [
   {
-   "id": "27705",
-   "name": "Tim",
-   "points": 0,
-   "wrestlers": []
-  },
-  {
-   "id": "27706",
-   "name": "Crosby",
-   "points": 0,
-   "wrestlers": []
-  },
-  {
-   "id": "27707",
-   "name": "Mindy",
-   "points": 0,
-   "wrestlers": []
-  },
-  {
    "id": "27708",
    "name": "Zach",
    "points": 0,
    "wrestlers": []
   },
   {
-   "id": "27713",
-   "name": "Aaron",
+   "id": "28089",
+   "name": "Aileen",
    "points": 0,
    "wrestlers": []
   },
@@ -46,14 +28,38 @@
    "wrestlers": []
   },
   {
-   "id": "27716",
-   "name": "Duke",
+   "id": "27707",
+   "name": "Mindy",
    "points": 0,
    "wrestlers": []
   },
   {
    "id": "28088",
    "name": "Eartha & Elden",
+   "points": 0,
+   "wrestlers": []
+  },
+  {
+   "id": "27706",
+   "name": "Crosby",
+   "points": 0,
+   "wrestlers": []
+  },
+  {
+   "id": "27716",
+   "name": "Duke",
+   "points": 0,
+   "wrestlers": []
+  },
+  {
+   "id": "27705",
+   "name": "Tim",
+   "points": 0,
+   "wrestlers": []
+  },
+  {
+   "id": "27713",
+   "name": "Aaron",
    "points": 0,
    "wrestlers": []
   }
