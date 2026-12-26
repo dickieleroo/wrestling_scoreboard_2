@@ -1,31 +1,17 @@
 # Wrestling league scoreboard
 
-Retro scoreboard for DropTheBelt league 5781. League pages need a login, but show
-results are public, so `update.py` works out the standings from your rosters plus
-those results. No DropTheBelt password is needed.
+Retro scoreboard for DropTheBelt league 5781. `update.py` logs in to read teams,
+rosters, trades and official totals from the league page, then adds up points by
+show from the public results. The official totals decide the standings; a warning
+appears in the run when the shows don't add up to them.
 
-## Add teams after the draft
-
-Edit `data/rosters.json`:
-
-    "teams": [
-      {"name": "Team one", "wrestlers": ["Cody Rhodes", "Finn Bálor"]},
-      {"name": "Team two", "wrestlers": ["Otis"]}
-    ]
-
-A misspelt wrestler, or one on two teams at once, stops the update with a message.
+The login comes from two repository secrets, `DTB_USERNAME` and `DTB_PASSWORD`.
+Update them if the DropTheBelt password changes. `data/rosters.json` is rewritten
+by each run. Without the secrets, the last saved rosters are used.
 
 ## Change the champion
 
 Edit `champion` in `data/rosters.json`.
-
-## Record a trade
-
-Keep the dropped wrestler so their earlier points still count. `to` is the last
-show date that counts for the team, `from` is the first:
-
-    {"name": "Otis", "to": "2027-01-10"},
-    {"name": "Penta", "from": "2027-01-11"}
 
 ## Put it online
 

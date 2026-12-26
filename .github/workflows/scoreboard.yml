@@ -28,6 +28,9 @@ jobs:
       - run: python3 -m unittest discover tests
       - id: score
         run: python3 update.py
+        env:
+          DTB_USERNAME: ${{ secrets.DTB_USERNAME }}
+          DTB_PASSWORD: ${{ secrets.DTB_PASSWORD }}
         continue-on-error: true
       - name: Save scores
         run: |

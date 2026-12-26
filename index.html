@@ -35,6 +35,7 @@ tbody tr{border-top:3px solid var(--deep)}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 #rank td{font-size:30px}
 #rank tr.first{background:var(--gold);color:#0a0f52}
+.ch{background:var(--red);color:#fff;font-size:20px;padding:2px 8px;white-space:nowrap}
 .scroll{overflow-x:auto}
 .scroll th,.scroll td{white-space:nowrap}
 .dark{background:var(--deep)}.dark tbody tr{border-color:var(--mat)}
@@ -87,6 +88,7 @@ const day=s=>new Date(s+'T12:00').toLocaleDateString(undefined,{month:'short',da
 function tick(){
   if(!waiting)return;
   const s=Math.floor((draft-Date.now())/1000), live=s>0;
+  if(!live&&!$('board').hidden){waiting=false;$('msg').hidden=true;return}
   $('clock').hidden=!live;
   $('msgh').textContent=live?'The draft starts in':'Waiting for the rosters';
   $('msgp').textContent=live?new Date(draft).toLocaleString(undefined,{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+`. Scoring starts ${day(start)}.`:`The draft is over. Teams appear here once their rosters are added. Scoring starts ${day(start)}.`;
@@ -98,11 +100,11 @@ function show(d){
   $('champ').hidden=!L.champion; $('champ').lastElementChild.textContent=L.champion??'';
   $('link').href=/^https:/.test(L.url)?L.url:'#';
   $('upd').textContent=d.updated?'Scores updated '+new Date(d.updated).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'No scores yet.';
-  draft=Date.parse(L.draft); start=L.start; waiting=!d.teams.length;
-  $('msg').hidden=!waiting; $('board').hidden=waiting; tick();
-  const T=d.teams.map(t=>({...t,total:S.reduce((n,s)=>n+(s.scores[t.name]??0),0)})).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+  draft=Date.parse(L.draft); start=L.start; waiting=!d.teams.length||draft>Date.now();
+  $('msg').hidden=!waiting; $('board').hidden=!d.teams.length; tick();
+  const T=d.teams.map(t=>({...t,total:t.points??S.reduce((n,s)=>n+(s.scores[t.name]??0),0)})).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
   $('rank').tBodies[0].innerHTML=T.map(t=>{const r=1+T.filter(x=>x.total>t.total).length;
-    return `<tr class="${r==1&&t.total>0?'first':''}"><td>${r}</td><td>${esc(t.name)}</td><td class="n">${esc(last?.scores[t.name]??'-')}</td><td class="n">${esc(t.total)}</td></tr>`}).join('');
+    return `<tr class="${r==1&&t.total>0?'first':''}"><td>${T[0].total>0?r:'-'}</td><td>${esc(t.name)}${t.name==L.champion?' <span class="ch">Champion</span>':''}</td><td class="n">${esc(last?.scores[t.name]??'-')}</td><td class="n">${esc(t.total)}</td></tr>`}).join('');
   $('showsec').hidden=!S.length;
   $('shows').innerHTML=`<thead><tr><th class="name">Team</th>${S.map(s=>`<th class="n">${esc(s.name)}<br>${esc(day(s.date))}</th>`).join('')}</tr></thead><tbody>${T.map(t=>`<tr><td class="name">${esc(t.name)}</td>${S.map(s=>`<td class="n">${esc(s.scores[t.name]??'-')}</td>`).join('')}</tr>`).join('')}</tbody>`;
   const R=T.filter(t=>t.roster?.length), open=new Set([...document.querySelectorAll('details[open]')].map(e=>e.dataset.t));

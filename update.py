@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Score the league: data/rosters.json + DropTheBelt's public results -> data/league.json."""
-import html, json, re, sys, unicodedata, urllib.error, urllib.request
+"""Score the league: rosters from the league page + public results -> data/league.json."""
+import html, json, os, re, sys, unicodedata, urllib.error, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import rosters
 
 SITE = "https://wwe.dropthebelt.com"
 DATA = Path(__file__).parent / "data"
@@ -62,13 +65,13 @@ def read_teams(raw):
             w = {"name": w} if isinstance(w, str) else w
             start, end = w.get("from", "0001-01-01"), w.get("to", "9999-12-31")
             date.fromisoformat(start), date.fromisoformat(end)
-            key = slug(w["name"])
+            key = w.get("slug") or slug(w["name"])
             for other, s, e in owned.get(key, []):
                 if start <= e and s <= end:
                     sys.exit(f"{w['name']} is on both {other} and {t['name']} at the same time")
             owned.setdefault(key, []).append((t["name"], start, end))
             roster.append({"name": w["name"], "slug": key, "from": start, "to": end})
-        teams.append({"name": t["name"], "roster": roster})
+        teams.append({"name": t["name"], "points": t.get("points"), "roster": roster})
     if len({t["name"] for t in teams}) != len(teams):
         sys.exit("Two teams have the same name")
     return teams
@@ -104,7 +107,13 @@ def score(league, teams, shows):
                     got += p
                     o["scores"][t["name"]] += p
             roster.append({"name": w["name"], "points": got})
-        result.append({"name": t["name"], "roster": roster})
+        entry = {"name": t["name"], "roster": roster}
+        ours = sum(o["scores"][t["name"]] for o in out)
+        if t.get("points") is not None:  # DropTheBelt's own total decides the standings
+            entry["points"] = t["points"]
+            if t["points"] != ours:
+                print(f"::warning::{t['name']}: DropTheBelt says {t['points']}, the shows add up to {ours}")
+        result.append(entry)
     for o in out:
         del o["points"]
     return {"teams": result, "shows": out if teams else []}
@@ -121,7 +130,7 @@ def save(name, value):
 
 def main():
     config = load("rosters.json", None)
-    league, teams = config["league"], read_teams(config["teams"])
+    league = config["league"]
     shows = load("shows.json", {})
     recent = (date.today() - timedelta(days=RECHECK_DAYS)).isoformat()
     index = parse_index(fetch("/results"))
@@ -136,6 +145,17 @@ def main():
         except (ValueError, OSError) as e:  # keep the last good copy and carry on
             print(f"{link}: {e}", file=sys.stderr)
             failed = True
+    if os.environ.get("DTB_USERNAME") and os.environ.get("DTB_PASSWORD"):
+        today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+        try:
+            page = rosters.fetch_league(league["url"].rsplit("/", 1)[1])
+            found, trades = rosters.parse(page, today)
+            config["teams"] = rosters.merge(config["teams"], found, trades, shows.values(), today)
+            save("rosters.json", config)
+        except (ValueError, OSError) as e:  # keep the last known rosters
+            print(f"::warning::Rosters not refreshed: {e}")
+            failed = True
+    teams = read_teams(config["teams"])
     check_names(teams, shows)
     save("shows.json", shows)
 
