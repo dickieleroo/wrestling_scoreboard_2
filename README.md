@@ -15,6 +15,10 @@ Edit `data/rosters.json`:
 
 A misspelt wrestler, or one on two teams at once, stops the update with a message.
 
+## Change the champion
+
+Edit `champion` in `data/rosters.json`.
+
 ## Record a trade
 
 Keep the dropped wrestler so their earlier points still count. `to` is the last
