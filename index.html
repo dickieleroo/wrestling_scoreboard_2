@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrestling league scoreboard</title>
+<meta name="claude:search" content="A retro arcade-style scoreboard for a fantasy wrestling league. Shows current standings, the points each team scored on every show, and team rosters. Opens on a pixel-art wrestling match, then a log in button leads to the scores. Counts down to the draft before the season starts. Styled like a late 80s or early 90s wrestling video game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+:root{color-scheme:dark;--mat:#1626a8;--deep:#0a0f52;--ink:#fff;--gold:#ffd91a;--red:#e8112d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--mat);color:var(--ink);font:24px/1.25 VT323,"Courier New",monospace;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0002 2px 4px)}
+h1,h2,.big{font-family:"Press Start 2P","Courier New",monospace;font-weight:400;margin:0}
+h1{font-size:clamp(24px,5.4vw,48px);line-height:1.25;text-shadow:4px 4px 0 var(--red)}
+h2{font-size:clamp(16px,2.6vw,22px);line-height:1.4;margin-bottom:18px;color:var(--gold)}
+p{margin:0}
+a{color:var(--gold)}
+a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{max-width:1080px;margin:auto;padding:32px 16px}
+header{background:var(--deep)}
+header .in{display:grid;grid-template-columns:3fr 2fr;gap:24px;align-items:center}
+header p{margin-top:16px}
+svg{width:100%;display:block}
+.ropes{height:42px;background:linear-gradient(var(--red) 0 10px,#0000 10px 16px,#fff 16px 26px,#0000 26px 32px,#3f8cff 32px) var(--deep)}
+#demo{background:var(--red);text-align:center;padding:8px 16px}#demo a{color:#fff}
+.big{font-size:clamp(20px,5vw,44px);line-height:1.5;color:var(--gold);margin:12px 0}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:400;color:#c9d2ff}
+td,th{padding:10px 12px}
+tbody tr{border-top:3px solid var(--deep)}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+#rank td{font-size:30px}
+#rank tr.first{background:var(--gold);color:#0a0f52}
+.scroll{overflow-x:auto}
+.scroll th,.scroll td{white-space:nowrap}
+.dark{background:var(--deep)}.dark tbody tr{border-color:var(--mat)}
+details{border-top:3px solid var(--deep)}summary{cursor:pointer;padding:12px 0;min-height:44px}
+details ul{list-style:none;margin:0;padding:0 12px 16px 24px}li{display:flex;justify-content:space-between;gap:16px}
+@media(max-width:640px){header .in{grid-template-columns:1fr}header svg{max-width:320px}td,th{padding:8px 6px}#rank td{font-size:25px}
+.scroll .name{position:sticky;left:0;width:42vw;max-width:42vw;white-space:normal;background:var(--deep)}}
+#intro{background:var(--deep);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px 16px;text-align:center}
+#ring{position:relative;width:min(100%,960px,calc((100svh - 250px)*1.6));min-width:min(100%,280px);border:4px solid #fff;outline:4px solid var(--red)}
+#ring canvas{display:block;width:100%;image-rendering:pixelated}
+#call{position:absolute;inset:9% 0 auto;font-size:clamp(20px,6vw,54px);color:var(--gold);text-shadow:4px 4px 0 var(--red);margin:0}
+#act{min-height:92px;display:grid;justify-items:center;align-content:start;gap:8px}
+button{font:inherit;color:var(--ink);background:none;border:0;text-decoration:underline;min-height:44px;padding:0 16px;cursor:pointer}
+#login{font:20px/1 "Press Start 2P","Courier New",monospace;text-decoration:none;color:#0a0f52;background:var(--gold);padding:18px 28px;box-shadow:0 6px 0 #a86f00}
+#login:active{transform:translateY(4px);box-shadow:0 2px 0 #a86f00}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style></head><body>
+<section id="intro">
+<h1>League scoreboard</h1>
+<div id="ring"><canvas id="cv" width="240" height="150" role="img" aria-label="Pixel-art match: a wrestler in pink and black throws a long-haired blond wrestler in white and red, then pins him for a three count"></canvas><p id="call" class="big" aria-hidden="true"></p></div>
+<div id="act"><button id="login" hidden>Log in</button><span id="nopass" hidden>No password needed</span><button id="skip">Skip the match</button></div>
+</section>
+<div id="app" hidden>
+<div id="demo" hidden>Demo with made-up teams and scores. <a href="#scores">Back to the real league</a></div>
+<header><div class="in">
+<div><h1>League scoreboard</h1><p id="season"></p></div>
+<svg viewBox="0 0 64 28" shape-rendering="crispEdges" role="img" aria-label="Pixel-art championship belt">
+<path fill="#5b1b12" d="M0 9h64v10H0z"/><path fill="#8c2f1d" d="M0 10h64v2H0z"/>
+<path fill="#c98a00" d="M5 7h10v14H5zM49 7h10v14H49zM20 4h24v20H20zM24 1h16v26H24z"/>
+<path fill="#ffd91a" d="M6 8h8v12H6zM50 8h8v12h-8zM21 5h22v18H21zM25 2h14v24H25z"/>
+<path fill="#e8112d" d="M8 11h4v6H8zM52 11h4v6h-4z"/><path fill="#1626a8" d="M25 8h14v12H25z"/>
+<path fill="#fff" d="M31 9h2v2h-2zM30 11h4v1h-4zM26 12h12v2H26zM28 14h8v2h-8zM28 16h3v2h-3zM33 16h3v2h-3zM27 18h2v1h-2zM35 18h2v1h-2zM8 11h1v2H8zM52 11h1v2h-1zM22 6h2v2h-2zM26 3h4v1h-4z"/>
+</svg></div></header>
+<div class="ropes"></div>
+<main>
+<section id="msg" class="in"><h2 id="msgh">Loading</h2><p id="clock" class="big" hidden></p><p id="msgp"></p></section>
+<div id="board" hidden>
+<section class="in"><h2>Current standings</h2><table id="rank"><thead><tr><th>#</th><th>Team</th><th class="n">Last show</th><th class="n">Total</th></tr></thead><tbody></tbody></table></section>
+<section class="dark" id="showsec"><div class="in"><h2>Points by show</h2><div class="scroll" tabindex="0" role="region" aria-label="Points by show"><table id="shows"></table></div></div></section>
+<section class="in" id="rostersec"><h2>Rosters</h2><div id="rosters"></div></section>
+</div></main>
+<footer class="dark"><div class="in"><p id="upd"></p><p id="checked" role="status"></p><p><a id="link" href="https://wwe.dropthebelt.com/go/l/5781">Open the league on DropTheBelt</a></p><p id="trydemo"><a href="#demo">See a demo with made-up scores</a></p></div></footer>
+</div>
+<script>{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+let draft=0, start='', waiting=false;
+const day=s=>new Date(s+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+function tick(){
+  if(!waiting)return;
+  const s=Math.floor((draft-Date.now())/1000), live=s>0;
+  $('clock').hidden=!live;
+  $('msgh').textContent=live?'The draft starts in':'Waiting for the rosters';
+  $('msgp').textContent=live?new Date(draft).toLocaleString(undefined,{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+`. Scoring starts ${day(start)}.`:`The draft is over. Teams appear here once their rosters are added. Scoring starts ${day(start)}.`;
+  if(live)$('clock').textContent=`${Math.floor(s/86400)}d ${Math.floor(s/3600)%24}h ${Math.floor(s/60)%60}m ${s%60}s`;
+}
+function show(d){
+  const L=d.league, S=[...d.shows].sort((a,b)=>b.date.localeCompare(a.date)), last=S[0];
+  $('season').textContent=`${L.name}, ${L.season}`;
+  $('link').href=/^https:/.test(L.url)?L.url:'#';
+  $('upd').textContent=d.updated?'Scores updated '+new Date(d.updated).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'No scores yet.';
+  draft=Date.parse(L.draft); start=L.start; waiting=!d.teams.length;
+  $('msg').hidden=!waiting; $('board').hidden=waiting; tick();
+  const T=d.teams.map(t=>({...t,total:S.reduce((n,s)=>n+(s.scores[t.name]??0),0)})).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+  $('rank').tBodies[0].innerHTML=T.map(t=>{const r=1+T.filter(x=>x.total>t.total).length;
+    return `<tr class="${r==1&&t.total>0?'first':''}"><td>${r}</td><td>${esc(t.name)}</td><td class="n">${esc(last?.scores[t.name]??'-')}</td><td class="n">${esc(t.total)}</td></tr>`}).join('');
+  $('showsec').hidden=!S.length;
+  $('shows').innerHTML=`<thead><tr><th class="name">Team</th>${S.map(s=>`<th class="n">${esc(s.name)}<br>${esc(day(s.date))}</th>`).join('')}</tr></thead><tbody>${T.map(t=>`<tr><td class="name">${esc(t.name)}</td>${S.map(s=>`<td class="n">${esc(s.scores[t.name]??'-')}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  const R=T.filter(t=>t.roster?.length), open=new Set([...document.querySelectorAll('details[open]')].map(e=>e.dataset.t));
+  $('rostersec').hidden=!R.length;
+  $('rosters').innerHTML=R.map(t=>`<details data-t="${esc(t.name)}" ${open.has(t.name)?'open':''}><summary>${esc(t.name)}</summary><ul>${[...t.roster].sort((a,b)=>b.points-a.points).map(w=>`<li><span>${esc(w.name)}</span><span>${esc(w.points)}</span></li>`).join('')}</ul></details>`).join('');
+}
+async function load(){
+  const demo=location.hash=='#demo';
+  $('checked').textContent='Refreshing scores';
+  $('demo').hidden=!demo; $('trydemo').hidden=demo;
+  try{
+    const r=await fetch(demo?'data/demo.json':'data/league.json',{cache:'no-cache'});
+    if(!r.ok)throw Error(r.status);
+    const d=await r.json();
+    if(demo==(location.hash=='#demo')){show(d);$('checked').textContent='Page refreshed at '+new Date().toLocaleTimeString(undefined,{timeStyle:'short'})+'.'}
+  }catch(e){
+    console.error(e); $('checked').textContent='Could not refresh. Showing the last scores loaded.';
+    if(!$('season').textContent){$('msgh').textContent='Scores could not load';$('msgp').textContent='Refresh the page to try again.'}
+  }
+}
+
+// Opening match. Angles are in radians: 0 points down, positive swings toward the way the wrestler faces.
+const cv=$('cv'), g=cv.getContext('2d'), FLOOR=126, END=6.4, still=matchMedia('(prefers-reduced-motion:reduce)');
+const PINK={skin:'#d99a6c',hair:'#2a1710',top:'#17131c',trim:'#ff4fa3',leg:'#ff4fa3',stripe:'#17131c',boot:'#17131c'};
+const BLOND={skin:'#eab184',hair:'#c98f3c',top:null,trim:'#e8112d',leg:'#f4f4ff',stripe:'#e8112d',boot:'#fff'};
+// [time, hip x, hip y, whole-body turn, lean, arm 1 upper/lower, arm 2 upper/lower, leg 1 upper/lower, leg 2 upper/lower]
+const UP=FLOOR-27, FLAT=-Math.PI*1.5;
+const G=[.9,2.1,1.2,2.3,.35,-.15,-.3,-.45], LOCK=[1.6,1.9,1.9,1.6,.5,-.1,-.4,-.6], LIE=[-.5,-.2,2.6,2.8,.25,0,.6,-.2];
+const A=[[0,34,UP,0,.15,...G],[1.4,102,UP,0,.15,...G],[1.6,104,UP+2,0,.35,...LOCK],[2,110,UP+2,0,.4,...LOCK],[2.4,103,UP+2,0,.35,...LOCK],
+ [2.75,112,UP+6,0,.9,1.2,1.5,1.5,1.9,.8,-.4,-.2,-.9],[3.15,108,UP+3,0,.5,2.4,2.8,2.6,3,.6,-.2,-.3,-.6],[3.45,106,UP+2,0,.7,.6,.3,.9,.5,.5,-.1,-.4,-.6],
+ [3.9,106,UP,0,.1,...G],[4.3,103,FLOOR-13,0,1.15,.5,.9,.2,.6,.1,-1.5,-.2,-1.5],[5.8,103,FLOOR-13,0,1.15,.5,.9,.2,.6,.1,-1.5,-.2,-1.5],
+ [6.3,118,UP,0,-.05,2,2.9,-2,-2.9,.25,.1,-.25,-.1]];
+const B=[[0,206,UP,0,.15,...G],[1.4,138,UP,0,.15,...G],[1.6,136,UP+2,0,.35,...LOCK],[2,142,UP+2,0,.35,...LOCK],[2.4,135,UP+2,0,.35,...LOCK],
+ [2.75,130,UP-10,-.9,.3,1.6,1.9,1.2,1.5,.5,-.2,-.3,-.6],[3.05,104,58,-2.7,.1,2,2.3,1,1.4,.5,.1,-.3,-.7],[3.4,72,FLOOR-5,FLAT,0,...LIE],
+ [3.52,71,FLOOR-11,FLAT,.1,-.5,-.2,2.6,2.8,.7,.3,.9,.2],[3.7,70,FLOOR-5,FLAT,0,...LIE],[9,70,FLOOR-5,FLAT,0,...LIE]];
+function at(K,t){
+  let i=K.findIndex(k=>k[0]>t); if(i<0)return K.at(-1); if(!i)return K[0];
+  const a=K[i-1], b=K[i], u=(t-a[0])/(b[0]-a[0]); return a.map((v,j)=>v+(b[j]-v)*u);
+}
+const box=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
+function limb(c,p,q,w){const n=Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1]))||1;for(let i=0;i<=n;i++)box(c,p[0]+(q[0]-p[0])*i/n-w/2,p[1]+(q[1]-p[1])*i/n-w/2,w,w)}
+function wrestler(P,k,face,step){
+  const [,hx,hy,turn,lean,a1,a2,b1,b2,l1,l2,m1,m2]=k, co=Math.cos(turn), si=Math.sin(turn);
+  const W=([x,y])=>[hx+x*co-y*si,hy+x*si+y*co], go=(p,a,n)=>[p[0]+Math.sin(a)*n*face,p[1]+Math.cos(a)*n];
+  const mid=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u], L=(c,p,q,w)=>limb(c,W(p),W(q),w);
+  const hip=[0,0], neck=go(hip,Math.PI-lean,22), sh=mid(hip,neck,.88), head=go(neck,Math.PI-lean*.6,6);
+  const leg=(u,v)=>{const kn=go(hip,u,13),ft=go(kn,v,13);L(P.leg,hip,kn,8);L(P.leg,kn,ft,6);L(P.stripe,mid(hip,kn,.4),mid(hip,kn,.75),3);L(P.boot,mid(kn,ft,.45),ft,6);L(P.boot,ft,[ft[0]+3*face,ft[1]],5)};
+  const arm=(u,v)=>{const el=go(sh,u,10),ha=go(el,v,10);L(P.skin,sh,el,5);L(P.skin,el,ha,4);L(P.trim,mid(el,ha,.6),mid(el,ha,.75),5);L(P.skin,ha,ha,5)};
+  arm(b1,b2); leg(m1-step,m2-step*.6); leg(l1+step,l2+step*.6);
+  L(P.skin,hip,sh,11); L(P.skin,sh,neck,7);
+  if(P.top){L(P.top,hip,mid(hip,neck,.7),11);L(P.trim,mid(hip,neck,.25),mid(hip,neck,.32),11)}
+  L(P.trim,hip,hip,9);
+  const back=(x,y)=>[head[0]-x*face,head[1]+y];
+  L(P.skin,head,head,9); L(P.hair,back(-3,-5),back(4,-4),4); L(P.hair,back(4,-3),back(6,10),5); L(P.hair,back(2,-4),back(4,7),4);
+  if(P.top)L('#ff9fd0',back(-4,-1),back(-2,-1),2); else L('#17131c',back(-3,-1),back(-3,-1),2);
+  arm(a1,a2);
+}
+const crowd=Array.from({length:170},(_,i)=>[(i*97.3+Math.sin(i*12.9)*40+240)%236,8+i*.36,['#26338f','#3a2f86','#1d2a78','#4a3a7a'][i%4],i]);
+function draw(t){
+  const hit=t>3.4&&t<3.75, dy=hit?Math.round(Math.sin(t*60)*2):0;
+  g.setTransform(1,0,0,1,0,0); box('#060a38',0,0,240,150);
+  for(const [x,y,c,i] of crowd){box(c,x,y,6,9);box('#8a6a5c',x+1,y-4,4,4);if((i+Math.floor(t*8))%83==0)box('#fff',x+1,y,3,3)}
+  g.translate(0,dy);
+  box('#dfe6ff',0,98,240,38); box('#b9c5f5',0,98,240,3); box('#e8112d',0,136,240,4); box('#101a78',0,140,240,14);
+  ['#e8112d','#fff','#3f8cff'].forEach((c,i)=>box(c,0,58+i*13,240,2)); for(const x of [6,226]){box('#c4c9d8',x,50,8,50);box('#e8112d',x-1,56,10,34)}
+  const a=at(A,t), b=at(B,t), walk=(t<1.4)*Math.sin(t*13)*.45;
+  for(const k of [a,b])box('#93a1da',k[1]-15,FLOOR-1,30,4);
+  wrestler(BLOND,b,-1,walk); wrestler(PINK,a,t>3.8?-1:1,-walk);
+  $('call').textContent=t<1?'Ding!':hit||t>3.4&&t<4.1?'Slam!':t<4.5?'':t<4.95?'1':t<5.4?'2':t<5.85?'3':'Winner!';
+}
+let t0=0, raf=0;
+function ready(){const f=document.activeElement===$('skip');$('login').hidden=$('nopass').hidden=false;$('skip').hidden=true;if(f)$('login').focus()}
+function frame(now){t0||=now;const t=Math.floor((now-t0)/1000*15)/15;draw(Math.min(t,END));if(t<END)raf=requestAnimationFrame(frame);else ready()}
+function play(){cancelAnimationFrame(raf);t0=0;$('login').hidden=$('nopass').hidden=true;$('skip').hidden=false;if(still.matches){draw(END);ready()}else raf=requestAnimationFrame(frame)}
+$('skip').onclick=()=>{cancelAnimationFrame(raf);draw(END);ready()};
+$('login').onclick=()=>{location.hash='scores'};
+
+const inside=()=>['#scores','#demo'].includes(location.hash);
+function route(){
+  $('intro').hidden=inside(); $('app').hidden=!inside(); scrollTo(0,0);
+  if(inside()){cancelAnimationFrame(raf);load()}else play();
+}
+addEventListener('hashchange',route); route(); setInterval(()=>inside()&&load(),3e5); setInterval(tick,1000);
+}</script></body></html>

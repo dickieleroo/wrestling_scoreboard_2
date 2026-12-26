@@ -1,0 +1,42 @@
+name: Scoreboard
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Hourly through show nights in US Pacific time, plus a midday check for corrections
+    - cron: "17 0-8,20 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: scoreboard
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover tests
+      - id: score
+        run: python3 update.py
+        continue-on-error: true
+      - name: Save scores
+        run: |
+          git add data
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update scores"
+          git push
+      - run: mkdir -p site/data && cp index.html site/ && cp data/league.json data/demo.json site/data/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Report a failed score update
+        if: steps.score.outcome == 'failure'
+        run: echo "Scores were not fully updated. See the score step." && exit 1

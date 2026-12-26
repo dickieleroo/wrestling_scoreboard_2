@@ -1,0 +1,152 @@
+{
+ "league": {
+  "name": "Demo league",
+  "season": "Made-up teams and scores",
+  "url": "https://wwe.dropthebelt.com/go/l/5781",
+  "draft": "2026-12-27T20:00:00Z",
+  "start": "2027-01-04"
+ },
+ "updated": "2027-01-12T05:00:00Z",
+ "teams": [
+  {
+   "name": "Steel Cage Social Club",
+   "roster": [
+    {
+     "name": "Wrestler A",
+     "points": 126
+    },
+    {
+     "name": "Wrestler B",
+     "points": 62
+    },
+    {
+     "name": "Wrestler C",
+     "points": 62
+    }
+   ]
+  },
+  {
+   "name": "Top Rope Tax Evaders",
+   "roster": [
+    {
+     "name": "Wrestler D",
+     "points": 109
+    },
+    {
+     "name": "Wrestler E",
+     "points": 53
+    },
+    {
+     "name": "Wrestler F",
+     "points": 53
+    }
+   ]
+  },
+  {
+   "name": "The Foreign Objects",
+   "roster": [
+    {
+     "name": "Wrestler G",
+     "points": 113
+    },
+    {
+     "name": "Wrestler H",
+     "points": 56
+    },
+    {
+     "name": "Wrestler I",
+     "points": 56
+    }
+   ]
+  },
+  {
+   "name": "Kayfabe Kings",
+   "roster": [
+    {
+     "name": "Wrestler J",
+     "points": 89
+    },
+    {
+     "name": "Wrestler K",
+     "points": 43
+    },
+    {
+     "name": "Wrestler L",
+     "points": 43
+    }
+   ]
+  },
+  {
+   "name": "Count Out Crew",
+   "roster": [
+    {
+     "name": "Wrestler M",
+     "points": 89
+    },
+    {
+     "name": "Wrestler N",
+     "points": 43
+    },
+    {
+     "name": "Wrestler O",
+     "points": 43
+    }
+   ]
+  },
+  {
+   "name": "Heel Turn Harry",
+   "roster": [
+    {
+     "name": "Wrestler P",
+     "points": 59
+    },
+    {
+     "name": "Wrestler Q",
+     "points": 28
+    },
+    {
+     "name": "Wrestler R",
+     "points": 28
+    }
+   ]
+  }
+ ],
+ "shows": [
+  {
+   "name": "RAW",
+   "date": "2027-01-04",
+   "scores": {
+    "Steel Cage Social Club": 85,
+    "Top Rope Tax Evaders": 110,
+    "The Foreign Objects": 60,
+    "Kayfabe Kings": 45,
+    "Count Out Crew": 70,
+    "Heel Turn Harry": 20
+   }
+  },
+  {
+   "name": "SmackDown",
+   "date": "2027-01-08",
+   "scores": {
+    "Steel Cage Social Club": 95,
+    "Top Rope Tax Evaders": 40,
+    "The Foreign Objects": 75,
+    "Kayfabe Kings": 80,
+    "Count Out Crew": 35,
+    "Heel Turn Harry": 55
+   }
+  },
+  {
+   "name": "RAW",
+   "date": "2027-01-11",
+   "scores": {
+    "Steel Cage Social Club": 70,
+    "Top Rope Tax Evaders": 65,
+    "The Foreign Objects": 90,
+    "Kayfabe Kings": 50,
+    "Count Out Crew": 70,
+    "Heel Turn Harry": 40
+   }
+  }
+ ]
+}
