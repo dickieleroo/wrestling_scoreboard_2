@@ -10,6 +10,13 @@ Update them if the DropTheBelt password changes. `data/wrestlers.json` holds
 every wrestler's points, used for the undrafted list. `data/rosters.json` is rewritten
 by each run. Without the secrets, the last saved rosters are used.
 
+## When it updates
+
+- Every day at 9:15 AM Pacific (`daily.yml`).
+- Every 15 minutes on Friday, Saturday and Monday evenings (`show-night.yml`).
+- Hourly in the evening when GitHub runs the schedule on time (`scoreboard.yml`).
+- Whenever you press Run workflow on Scoreboard in the Actions tab.
+
 ## Change the champion
 
 Edit `champion` in `data/rosters.json`.
