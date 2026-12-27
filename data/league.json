@@ -11,48 +11,309 @@
  },
  "teams": [
   {
-   "name": "Zach",
-   "roster": [],
-   "points": 0
-  },
-  {
-   "name": "Aileen",
-   "roster": [],
-   "points": 0
-  },
-  {
    "name": "Ian",
-   "roster": [],
-   "points": 0
-  },
-  {
-   "name": "Mindy",
-   "roster": [],
-   "points": 0
-  },
-  {
-   "name": "Eartha & Elden",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Penta",
+     "points": 0
+    },
+    {
+     "name": "CM Punk",
+     "points": 0
+    },
+    {
+     "name": "Dominik Mysterio",
+     "points": 0
+    },
+    {
+     "name": "Rey Mysterio",
+     "points": 0
+    },
+    {
+     "name": "Ricky Saints",
+     "points": 0
+    },
+    {
+     "name": "Jade Cargill",
+     "points": 0
+    },
+    {
+     "name": "JD McDonagh",
+     "points": 0
+    }
+   ],
    "points": 0
   },
   {
    "name": "Crosby",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Trick Williams",
+     "points": 0
+    },
+    {
+     "name": "Cruz Montana",
+     "points": 0
+    },
+    {
+     "name": "Sami Zayn",
+     "points": 0
+    },
+    {
+     "name": "Montez Ford",
+     "points": 0
+    },
+    {
+     "name": "Baron Corbin",
+     "points": 0
+    },
+    {
+     "name": "Johnny Gargano",
+     "points": 0
+    },
+    {
+     "name": "Nia Jax",
+     "points": 0
+    }
+   ],
    "points": 0
   },
   {
-   "name": "Duke",
-   "roster": [],
+   "name": "Eartha & Elden",
+   "roster": [
+    {
+     "name": "Chad Gable",
+     "points": 0
+    },
+    {
+     "name": "Bayley",
+     "points": 0
+    },
+    {
+     "name": "Finn Bálor",
+     "points": 0
+    },
+    {
+     "name": "Jacob Fatu",
+     "points": 0
+    },
+    {
+     "name": "Carmelo Hayes",
+     "points": 0
+    },
+    {
+     "name": "Zilla Fatu",
+     "points": 0
+    },
+    {
+     "name": "Paige",
+     "points": 0
+    }
+   ],
+   "points": 0
+  },
+  {
+   "name": "Mindy",
+   "roster": [
+    {
+     "name": "Kevin Owens",
+     "points": 0
+    },
+    {
+     "name": "Roxanne Perez",
+     "points": 0
+    },
+    {
+     "name": "Royce Keys",
+     "points": 0
+    },
+    {
+     "name": "Solo Sikoa",
+     "points": 0
+    },
+    {
+     "name": "Becky Lynch",
+     "points": 0
+    },
+    {
+     "name": "Oba Femi",
+     "points": 0
+    },
+    {
+     "name": "Kelani Jordan",
+     "points": 0
+    }
+   ],
+   "points": 0
+  },
+  {
+   "name": "Aileen",
+   "roster": [
+    {
+     "name": "Cody Rhodes",
+     "points": 0
+    },
+    {
+     "name": "Roman Reigns",
+     "points": 0
+    },
+    {
+     "name": "Seth \"Freakin\" Rollins",
+     "points": 0
+    },
+    {
+     "name": "Jacy Jayne",
+     "points": 0
+    },
+    {
+     "name": "Raquel Rodriguez",
+     "points": 0
+    },
+    {
+     "name": "Lola Vice",
+     "points": 0
+    },
+    {
+     "name": "Lizzy Rain",
+     "points": 0
+    }
+   ],
+   "points": 0
+  },
+  {
+   "name": "Zach",
+   "roster": [
+    {
+     "name": "Tiffany Stratton",
+     "points": 0
+    },
+    {
+     "name": "Je'von Evans",
+     "points": 0
+    },
+    {
+     "name": "Bron Breakker",
+     "points": 0
+    },
+    {
+     "name": "Tatum Paxley",
+     "points": 0
+    },
+    {
+     "name": "Lyra Valkyria",
+     "points": 0
+    },
+    {
+     "name": "Sol Ruca",
+     "points": 0
+    },
+    {
+     "name": "Austin Theory",
+     "points": 0
+    }
+   ],
    "points": 0
   },
   {
    "name": "Tim",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Liv Morgan",
+     "points": 0
+    },
+    {
+     "name": "Damian Priest",
+     "points": 0
+    },
+    {
+     "name": "Blake Monroe",
+     "points": 0
+    },
+    {
+     "name": "Stephanie Vaquer",
+     "points": 0
+    },
+    {
+     "name": "Ethan Page",
+     "points": 0
+    },
+    {
+     "name": "Kendal Grey",
+     "points": 0
+    },
+    {
+     "name": "Shiloh Hill",
+     "points": 0
+    }
+   ],
+   "points": 0
+  },
+  {
+   "name": "Duke",
+   "roster": [
+    {
+     "name": "Lucien Price",
+     "points": 0
+    },
+    {
+     "name": "Charlotte Flair",
+     "points": 0
+    },
+    {
+     "name": "LA Knight",
+     "points": 0
+    },
+    {
+     "name": "Jimmy Uso",
+     "points": 0
+    },
+    {
+     "name": "Danhausen",
+     "points": 0
+    },
+    {
+     "name": "Angelo Dawkins",
+     "points": 0
+    },
+    {
+     "name": "Jaida Parker",
+     "points": 0
+    }
+   ],
    "points": 0
   },
   {
    "name": "Aaron",
-   "roster": [],
+   "roster": [
+    {
+     "name": "Bronco Nima",
+     "points": 0
+    },
+    {
+     "name": "Alexa Bliss",
+     "points": 0
+    },
+    {
+     "name": "Gunther",
+     "points": 0
+    },
+    {
+     "name": "Jey Uso",
+     "points": 0
+    },
+    {
+     "name": "Rey Fenix",
+     "points": 0
+    },
+    {
+     "name": "Dragon Lee",
+     "points": 0
+    },
+    {
+     "name": "Ludwig Kaiser \"El Grande Americano\"",
+     "points": 0
+    }
+   ],
    "points": 0
   }
  ],

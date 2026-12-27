@@ -10,58 +10,319 @@
  },
  "teams": [
   {
-   "id": "27708",
-   "name": "Zach",
-   "points": 0,
-   "wrestlers": []
-  },
-  {
-   "id": "28089",
-   "name": "Aileen",
-   "points": 0,
-   "wrestlers": []
-  },
-  {
    "id": "27714",
    "name": "Ian",
    "points": 0,
-   "wrestlers": []
-  },
-  {
-   "id": "27707",
-   "name": "Mindy",
-   "points": 0,
-   "wrestlers": []
-  },
-  {
-   "id": "28088",
-   "name": "Eartha & Elden",
-   "points": 0,
-   "wrestlers": []
+   "wrestlers": [
+    {
+     "name": "Penta",
+     "slug": "penta"
+    },
+    {
+     "name": "CM Punk",
+     "slug": "cm-punk"
+    },
+    {
+     "name": "Dominik Mysterio",
+     "slug": "dominik-mysterio"
+    },
+    {
+     "name": "Rey Mysterio",
+     "slug": "rey-mysterio"
+    },
+    {
+     "name": "Ricky Saints",
+     "slug": "ricky-saints"
+    },
+    {
+     "name": "Jade Cargill",
+     "slug": "jade-cargill"
+    },
+    {
+     "name": "JD McDonagh",
+     "slug": "jd-mcdonagh"
+    }
+   ]
   },
   {
    "id": "27706",
    "name": "Crosby",
    "points": 0,
-   "wrestlers": []
+   "wrestlers": [
+    {
+     "name": "Trick Williams",
+     "slug": "trick-williams"
+    },
+    {
+     "name": "Cruz Montana",
+     "slug": "cruz-montana"
+    },
+    {
+     "name": "Sami Zayn",
+     "slug": "sami-zayn"
+    },
+    {
+     "name": "Montez Ford",
+     "slug": "montez-ford"
+    },
+    {
+     "name": "Baron Corbin",
+     "slug": "baron-corbin"
+    },
+    {
+     "name": "Johnny Gargano",
+     "slug": "johnny-gargano"
+    },
+    {
+     "name": "Nia Jax",
+     "slug": "nia-jax"
+    }
+   ]
   },
   {
-   "id": "27716",
-   "name": "Duke",
+   "id": "28088",
+   "name": "Eartha & Elden",
    "points": 0,
-   "wrestlers": []
+   "wrestlers": [
+    {
+     "name": "Chad Gable",
+     "slug": "chad-gable"
+    },
+    {
+     "name": "Bayley",
+     "slug": "bayley"
+    },
+    {
+     "name": "Finn Bálor",
+     "slug": "finn-balor"
+    },
+    {
+     "name": "Jacob Fatu",
+     "slug": "jacob-fatu"
+    },
+    {
+     "name": "Carmelo Hayes",
+     "slug": "carmelo-hayes"
+    },
+    {
+     "name": "Zilla Fatu",
+     "slug": "zilla-fatu"
+    },
+    {
+     "name": "Paige",
+     "slug": "paige"
+    }
+   ]
+  },
+  {
+   "id": "27707",
+   "name": "Mindy",
+   "points": 0,
+   "wrestlers": [
+    {
+     "name": "Kevin Owens",
+     "slug": "kevin-owens"
+    },
+    {
+     "name": "Roxanne Perez",
+     "slug": "roxanne-perez"
+    },
+    {
+     "name": "Royce Keys",
+     "slug": "royce-keys"
+    },
+    {
+     "name": "Solo Sikoa",
+     "slug": "solo-sikoa"
+    },
+    {
+     "name": "Becky Lynch",
+     "slug": "becky-lynch"
+    },
+    {
+     "name": "Oba Femi",
+     "slug": "oba-femi"
+    },
+    {
+     "name": "Kelani Jordan",
+     "slug": "kelani-jordan"
+    }
+   ]
+  },
+  {
+   "id": "28089",
+   "name": "Aileen",
+   "points": 0,
+   "wrestlers": [
+    {
+     "name": "Cody Rhodes",
+     "slug": "cody-rhodes"
+    },
+    {
+     "name": "Roman Reigns",
+     "slug": "roman-reigns"
+    },
+    {
+     "name": "Seth \"Freakin\" Rollins",
+     "slug": "seth-rollins"
+    },
+    {
+     "name": "Jacy Jayne",
+     "slug": "jacy-jayne"
+    },
+    {
+     "name": "Raquel Rodriguez",
+     "slug": "raquel-rodriguez"
+    },
+    {
+     "name": "Lola Vice",
+     "slug": "lola-vice"
+    },
+    {
+     "name": "Lizzy Rain",
+     "slug": "lizzy-rain"
+    }
+   ]
+  },
+  {
+   "id": "27708",
+   "name": "Zach",
+   "points": 0,
+   "wrestlers": [
+    {
+     "name": "Tiffany Stratton",
+     "slug": "tiffany-stratton"
+    },
+    {
+     "name": "Je'von Evans",
+     "slug": "jevon-evans"
+    },
+    {
+     "name": "Bron Breakker",
+     "slug": "bron-breakker"
+    },
+    {
+     "name": "Tatum Paxley",
+     "slug": "tatum-paxley"
+    },
+    {
+     "name": "Lyra Valkyria",
+     "slug": "lyra-valkyria"
+    },
+    {
+     "name": "Sol Ruca",
+     "slug": "sol-ruca"
+    },
+    {
+     "name": "Austin Theory",
+     "slug": "austin-theory"
+    }
+   ]
   },
   {
    "id": "27705",
    "name": "Tim",
    "points": 0,
-   "wrestlers": []
+   "wrestlers": [
+    {
+     "name": "Liv Morgan",
+     "slug": "liv-morgan"
+    },
+    {
+     "name": "Damian Priest",
+     "slug": "damian-priest"
+    },
+    {
+     "name": "Blake Monroe",
+     "slug": "blake-monroe"
+    },
+    {
+     "name": "Stephanie Vaquer",
+     "slug": "stephanie-vaquer"
+    },
+    {
+     "name": "Ethan Page",
+     "slug": "ethan-page"
+    },
+    {
+     "name": "Kendal Grey",
+     "slug": "kendal-grey"
+    },
+    {
+     "name": "Shiloh Hill",
+     "slug": "shiloh-hill"
+    }
+   ]
+  },
+  {
+   "id": "27716",
+   "name": "Duke",
+   "points": 0,
+   "wrestlers": [
+    {
+     "name": "Lucien Price",
+     "slug": "lucien-price"
+    },
+    {
+     "name": "Charlotte Flair",
+     "slug": "charlotte-flair"
+    },
+    {
+     "name": "LA Knight",
+     "slug": "la-knight"
+    },
+    {
+     "name": "Jimmy Uso",
+     "slug": "jimmy-uso"
+    },
+    {
+     "name": "Danhausen",
+     "slug": "danhausen"
+    },
+    {
+     "name": "Angelo Dawkins",
+     "slug": "angelo-dawkins"
+    },
+    {
+     "name": "Jaida Parker",
+     "slug": "jaida-parker"
+    }
+   ]
   },
   {
    "id": "27713",
    "name": "Aaron",
    "points": 0,
-   "wrestlers": []
+   "wrestlers": [
+    {
+     "name": "Bronco Nima",
+     "slug": "bronco-nima"
+    },
+    {
+     "name": "Alexa Bliss",
+     "slug": "alexa-bliss"
+    },
+    {
+     "name": "Gunther",
+     "slug": "gunther"
+    },
+    {
+     "name": "Jey Uso",
+     "slug": "jey-uso"
+    },
+    {
+     "name": "Rey Fenix",
+     "slug": "rey-fenix"
+    },
+    {
+     "name": "Dragon Lee",
+     "slug": "dragon-lee"
+    },
+    {
+     "name": "Ludwig Kaiser \"El Grande Americano\"",
+     "slug": "ludwig-kaiser"
+    }
+   ]
   }
  ]
 }
