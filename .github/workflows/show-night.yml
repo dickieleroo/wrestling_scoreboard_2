@@ -1,18 +1,20 @@
 name: Show night
-# GitHub can start scheduled runs hours late, so this starts early on Friday, Saturday and
-# Monday evenings and waits, then updates the scores at 10 PM and 11:45 PM Pacific.
+# Updates the scores every 15 minutes on Friday, Saturday and Monday evenings, Pacific time.
+# GitHub can start scheduled runs hours late, so one long job keeps time for itself. A job can
+# last six hours, so a later start waits its turn and carries on until midnight.
 on:
   schedule:
-    # Times are UTC, so the next day: 6:07 PM and 7:37 PM Pacific in winter, an hour later in summer.
-    # The second start is a spare in case GitHub skips the first.
-    - cron: "7 2 * * 0,2,6"
-    - cron: "37 3 * * 0,2,6"
+    # Times are UTC, so the next day. The first is 4:37 PM Pacific in winter, 5:37 PM in summer.
+    - cron: "37 0 * * 0,2,6"
+    - cron: "7 3 * * 0,2,6"
   workflow_dispatch:
 permissions:
   contents: read
   actions: write
+concurrency:
+  group: show-night
 jobs:
-  wait:
+  updates:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     env:
@@ -20,8 +22,4 @@ jobs:
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
-      - if: github.event_name == 'schedule'
-        run: ./wait_until.sh 22:00
-      - run: gh workflow run scoreboard.yml --ref main
-      - if: github.event_name == 'schedule'
-        run: ./wait_until.sh 23:45 && gh workflow run scoreboard.yml --ref main
+      - run: python3 show_night.py

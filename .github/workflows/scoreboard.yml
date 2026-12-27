@@ -4,7 +4,7 @@ on:
     branches: [main]
   schedule:
     # Hourly every evening, for Sunday events and late results, plus a midday check for corrections.
-    # GitHub may delay or skip these. show-night.yml handles the 10 PM Pacific updates.
+    # GitHub may delay or skip these. show-night.yml handles Friday, Saturday and Monday evenings.
     - cron: "33 0-8,20 * * *"
   workflow_dispatch:
 permissions:
@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover tests
@@ -40,6 +40,13 @@ jobs:
         with:
           path: site
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # GitHub sometimes can't find the upload straight away
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 20
+      - id: retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Report a failed score update
         if: steps.score.outcome == 'failure'
