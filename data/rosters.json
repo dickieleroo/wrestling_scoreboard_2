@@ -6,7 +6,12 @@
   "draft": "2026-12-27T20:00:00Z",
   "start": "2027-01-04",
   "end": "2027-04-11",
-  "champion": "Mindy"
+  "champion": "Mindy",
+  "previous": {
+   "name": "Survivor Series 2026",
+   "start": "2026-08-10",
+   "end": "2026-12-14"
+  }
  },
  "teams": [
   {

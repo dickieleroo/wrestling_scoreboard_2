@@ -35,6 +35,18 @@ class Tests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             update.read_teams([{"name": "A", "wrestlers": ["Otis"]}, {"name": "B", "wrestlers": ["Otis"]}])
 
+    def test_wrestler_list_and_undrafted(self):
+        item = ('<div class="wrestlerItem col-md-3"><h4 class="wrestlerTitle"><a href="/Wrestler/Details/{}">{}</a></h4>'
+                '<p>Brand: RAW </p><p>Points: 1,020</p></div>')
+        now, size = update.parse_wrestlers("(1 - 3 of 3)" + item.format("otis", "Otis") + item.format("penta", "Penta")
+                                           + item.format("jevon-evans", "Je&#39;von Evans"))
+        self.assertEqual((size, now["jevon-evans"]), (3, {"name": "Je'von Evans", "brand": "RAW", "points": 1020}))
+        teams = update.read_teams([{"id": "7", "name": "A", "wrestlers": ["Otis", {"name": "Penta", "to": "2027-01-10"}]}])
+        got = update.score(LEAGUE, teams, {})
+        update.add_wrestlers(got, teams, now, {"penta": 50})
+        self.assertEqual([(w["name"], w["previous"]) for w in got["undrafted"]], [("Je'von Evans", 0), ("Penta", 50)])
+        self.assertEqual(got["teams"][0]["roster"][1]["left"], "2027-01-10")
+
 
 if __name__ == "__main__":
     unittest.main()

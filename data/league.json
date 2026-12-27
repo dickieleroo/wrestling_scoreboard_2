@@ -7,7 +7,12 @@
   "draft": "2026-12-27T20:00:00Z",
   "start": "2027-01-04",
   "end": "2027-04-11",
-  "champion": "Mindy"
+  "champion": "Mindy",
+  "previous": {
+   "name": "Survivor Series 2026",
+   "start": "2026-08-10",
+   "end": "2026-12-14"
+  }
  },
  "teams": [
   {
@@ -15,307 +20,1014 @@
    "roster": [
     {
      "name": "Penta",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 568
     },
     {
      "name": "CM Punk",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 303
     },
     {
      "name": "Dominik Mysterio",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 128
     },
     {
      "name": "Rey Mysterio",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 135
     },
     {
      "name": "Ricky Saints",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 54
     },
     {
      "name": "Jade Cargill",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 143
     },
     {
      "name": "JD McDonagh",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 130
     }
    ],
-   "points": 0
+   "points": 0,
+   "id": "27714"
   },
   {
    "name": "Crosby",
    "roster": [
     {
      "name": "Trick Williams",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 266
     },
     {
      "name": "Cruz Montana",
-     "points": 0
+     "points": 0,
+     "brand": "NXT",
+     "previous": 178
     },
     {
      "name": "Sami Zayn",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 515
     },
     {
      "name": "Montez Ford",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 27
     },
     {
      "name": "Baron Corbin",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 114
     },
     {
      "name": "Johnny Gargano",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 49
     },
     {
      "name": "Nia Jax",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 83
     }
    ],
-   "points": 0
+   "points": 0,
+   "id": "27706"
   },
   {
    "name": "Eartha & Elden",
    "roster": [
     {
      "name": "Chad Gable",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 314
     },
     {
      "name": "Bayley",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 271
     },
     {
      "name": "Finn Bálor",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 146
     },
     {
      "name": "Jacob Fatu",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 141
     },
     {
      "name": "Carmelo Hayes",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 245
     },
     {
      "name": "Zilla Fatu",
-     "points": 0
+     "points": 0,
+     "brand": "NXT",
+     "previous": 55
     },
     {
      "name": "Paige",
-     "points": 0
+     "points": 0,
+     "brand": "Superstar",
+     "previous": 79
     }
    ],
-   "points": 0
+   "points": 0,
+   "id": "28088"
   },
   {
    "name": "Mindy",
    "roster": [
     {
      "name": "Kevin Owens",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 268
     },
     {
      "name": "Roxanne Perez",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 189
     },
     {
      "name": "Royce Keys",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 219
     },
     {
      "name": "Solo Sikoa",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 201
     },
     {
      "name": "Becky Lynch",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 99
     },
     {
      "name": "Oba Femi",
-     "points": 0
+     "points": 0,
+     "brand": "Superstar",
+     "previous": 206
     },
     {
      "name": "Kelani Jordan",
-     "points": 0
+     "points": 0,
+     "brand": "NXT",
+     "previous": 40
     }
    ],
-   "points": 0
+   "points": 0,
+   "id": "27707"
   },
   {
    "name": "Aileen",
    "roster": [
     {
      "name": "Cody Rhodes",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 346
     },
     {
      "name": "Roman Reigns",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 343
     },
     {
      "name": "Seth \"Freakin\" Rollins",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 133
     },
     {
      "name": "Jacy Jayne",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 289
     },
     {
      "name": "Raquel Rodriguez",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 190
     },
     {
      "name": "Lola Vice",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 85
     },
     {
      "name": "Lizzy Rain",
-     "points": 0
+     "points": 0,
+     "brand": "NXT",
+     "previous": 5
     }
    ],
-   "points": 0
+   "points": 0,
+   "id": "28089"
   },
   {
    "name": "Zach",
    "roster": [
     {
      "name": "Tiffany Stratton",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 344
     },
     {
      "name": "Je'von Evans",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 347
     },
     {
      "name": "Bron Breakker",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 285
     },
     {
      "name": "Tatum Paxley",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 235
     },
     {
      "name": "Lyra Valkyria",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 60
     },
     {
      "name": "Sol Ruca",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 108
     },
     {
      "name": "Austin Theory",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 128
     }
    ],
-   "points": 0
+   "points": 0,
+   "id": "27708"
   },
   {
    "name": "Tim",
    "roster": [
     {
      "name": "Liv Morgan",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 392
     },
     {
      "name": "Damian Priest",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 156
     },
     {
      "name": "Blake Monroe",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 108
     },
     {
      "name": "Stephanie Vaquer",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 232
     },
     {
      "name": "Ethan Page",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 209
     },
     {
      "name": "Kendal Grey",
-     "points": 0
+     "points": 0,
+     "brand": "NXT",
+     "previous": 35
     },
     {
      "name": "Shiloh Hill",
-     "points": 0
+     "points": 0,
+     "brand": "NXT",
+     "previous": 10
     }
    ],
-   "points": 0
+   "points": 0,
+   "id": "27705"
   },
   {
    "name": "Duke",
    "roster": [
     {
      "name": "Lucien Price",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 307
     },
     {
      "name": "Charlotte Flair",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 161
     },
     {
      "name": "LA Knight",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 160
     },
     {
      "name": "Jimmy Uso",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 169
     },
     {
      "name": "Danhausen",
-     "points": 0
+     "points": 0,
+     "brand": "Superstar",
+     "previous": 13
     },
     {
      "name": "Angelo Dawkins",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 27
     },
     {
      "name": "Jaida Parker",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 79
     }
    ],
-   "points": 0
+   "points": 0,
+   "id": "27716"
   },
   {
    "name": "Aaron",
    "roster": [
     {
      "name": "Bronco Nima",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 291
     },
     {
      "name": "Alexa Bliss",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 264
     },
     {
      "name": "Gunther",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 200
     },
     {
      "name": "Jey Uso",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 195
     },
     {
      "name": "Rey Fenix",
-     "points": 0
+     "points": 0,
+     "brand": "SmackDown",
+     "previous": 327
     },
     {
      "name": "Dragon Lee",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 158
     },
     {
      "name": "Ludwig Kaiser \"El Grande Americano\"",
-     "points": 0
+     "points": 0,
+     "brand": "RAW",
+     "previous": 91
     }
    ],
-   "points": 0
+   "points": 0,
+   "id": "27713"
   }
  ],
- "shows": []
+ "shows": [],
+ "undrafted": [
+  {
+   "name": "Adam Pearce",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 55
+  },
+  {
+   "name": "Aero Star",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "AJ Lee",
+   "brand": "Superstar",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Akira Tozawa",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 7
+  },
+  {
+   "name": "Angel",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Asuka",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Axiom",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "B-Fab",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 156
+  },
+  {
+   "name": "Bad Bunny",
+   "brand": "Superstar",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Berto",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Bianca Belair",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Big Cass",
+   "brand": "Superstar",
+   "points": 0,
+   "previous": 69
+  },
+  {
+   "name": "Brad Baylor",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 10
+  },
+  {
+   "name": "Brie Bella",
+   "brand": "Superstar",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Brock Lesnar",
+   "brand": "Superstar",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Bronson Reed",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 136
+  },
+  {
+   "name": "Candice LaRae",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 59
+  },
+  {
+   "name": "Chelsea Green",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 397
+  },
+  {
+   "name": "Chik Tormenta",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Cruz Del Toro",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Dalys",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Dolph Ziggler",
+   "brand": "Superstar",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Dorian Van Dux",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "Drew McIntyre",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "El Fiscal",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "El Hijo de Dr. Wagner Jr.",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "El Hijo del Vikingo",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Elton Prince",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Erik",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 97
+  },
+  {
+   "name": "Fallon Henley",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 101
+  },
+  {
+   "name": "Flammer",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "Giulia",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 39
+  },
+  {
+   "name": "Grayson Waller",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Haku",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 39
+  },
+  {
+   "name": "Hank Walker",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "iShowSpeed",
+   "brand": "Superstar",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Ivar",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 112
+  },
+  {
+   "name": "Ivy Nile",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "IYO SKY",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 240
+  },
+  {
+   "name": "Izzi Dame",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "Jackson Drake",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 10
+  },
+  {
+   "name": "Joaquin Wilde",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Joe Hendry",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 32
+  },
+  {
+   "name": "Jordynne Grace",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Josh Briggs",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Kiana James",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Kit Wilson",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 22
+  },
+  {
+   "name": "Kyoki",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 73
+  },
+  {
+   "name": "La Catalina",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "La Hiedra",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "La Parka",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "Lainey Reid",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 98
+  },
+  {
+   "name": "Laredo Kid",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Lash Legend",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 144
+  },
+  {
+   "name": "Leon Slater",
+   "brand": "TNA",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Lil Yachty",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 138
+  },
+  {
+   "name": "Lince Dorado",
+   "brand": "Superstar",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Logan Paul",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 77
+  },
+  {
+   "name": "Matt Cardona",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 8
+  },
+  {
+   "name": "Maxxine Dupri",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 64
+  },
+  {
+   "name": "Michin",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 149
+  },
+  {
+   "name": "MiniHausen",
+   "brand": "Superstar",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "Mr. Iguana",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "Myka Lockwood",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 10
+  },
+  {
+   "name": "Myles Borne",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "Naomi",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Nathan Frazer",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 7
+  },
+  {
+   "name": "Nattie",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Nick Aldis",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 52
+  },
+  {
+   "name": "Nikki Bella",
+   "brand": "Superstar",
+   "points": 0,
+   "previous": 32
+  },
+  {
+   "name": "Noam Dar",
+   "brand": "NXT UK",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "Octagón Jr.",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Otis",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 20
+  },
+  {
+   "name": "Pagano",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Paul Heyman",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 21
+  },
+  {
+   "name": "Pete \"RAYO\" Dunne",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Piper Niven",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Psycho Clown",
+   "brand": "AAA",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "R-Truth",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 15
+  },
+  {
+   "name": "Randy Orton",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 109
+  },
+  {
+   "name": "Rhea Ripley",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Ricky Smokes",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 10
+  },
+  {
+   "name": "Romeo Moreno",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "Rusev",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Sean Legacy",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "Shinsuke Nakamura",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 83
+  },
+  {
+   "name": "Talla Tonga",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 160
+  },
+  {
+   "name": "Tama Tonga",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 155
+  },
+  {
+   "name": "Tank Ledger",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "The Miz",
+   "brand": "SmackDown",
+   "points": 0,
+   "previous": 29
+  },
+  {
+   "name": "Tony D'Angelo",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 5
+  },
+  {
+   "name": "Trish Stratus",
+   "brand": "Legend",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Tyler \"BRAVO\" Bate",
+   "brand": "RAW",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Wren Sinclair",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 35
+  },
+  {
+   "name": "Zaria",
+   "brand": "NXT",
+   "points": 0,
+   "previous": 10
+  }
+ ]
 }

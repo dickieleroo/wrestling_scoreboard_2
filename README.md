@@ -6,7 +6,8 @@ show from the public results. The official totals decide the standings; a warnin
 appears in the run when the shows don't add up to them.
 
 The login comes from two repository secrets, `DTB_USERNAME` and `DTB_PASSWORD`.
-Update them if the DropTheBelt password changes. `data/rosters.json` is rewritten
+Update them if the DropTheBelt password changes. `data/wrestlers.json` holds
+every wrestler's points, used for the undrafted list. `data/rosters.json` is rewritten
 by each run. Without the secrets, the last saved rosters are used.
 
 ## Change the champion

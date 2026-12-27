@@ -13,102 +13,144 @@
    "roster": [
     {
      "name": "Wrestler A",
-     "points": 126
+     "points": 126,
+     "brand": "RAW",
+     "previous": 300
     },
     {
      "name": "Wrestler B",
-     "points": 62
+     "points": 62,
+     "brand": "SmackDown",
+     "previous": 263
     },
     {
      "name": "Wrestler C",
-     "points": 62
+     "points": 62,
+     "brand": "RAW",
+     "previous": 226
     }
-   ]
+   ],
+   "id": "demo1"
   },
   {
    "name": "Top Rope Tax Evaders",
    "roster": [
     {
      "name": "Wrestler D",
-     "points": 109
+     "points": 109,
+     "brand": "SmackDown",
+     "previous": 289
     },
     {
      "name": "Wrestler E",
-     "points": 53
+     "points": 53,
+     "brand": "RAW",
+     "previous": 252
     },
     {
      "name": "Wrestler F",
-     "points": 53
+     "points": 53,
+     "brand": "SmackDown",
+     "previous": 215
     }
-   ]
+   ],
+   "id": "demo2"
   },
   {
    "name": "The Foreign Objects",
    "roster": [
     {
      "name": "Wrestler G",
-     "points": 113
+     "points": 113,
+     "brand": "RAW",
+     "previous": 278
     },
     {
      "name": "Wrestler H",
-     "points": 56
+     "points": 56,
+     "brand": "SmackDown",
+     "previous": 241
     },
     {
      "name": "Wrestler I",
-     "points": 56
+     "points": 56,
+     "brand": "RAW",
+     "previous": 204
     }
-   ]
+   ],
+   "id": "demo3"
   },
   {
    "name": "Kayfabe Kings",
    "roster": [
     {
      "name": "Wrestler J",
-     "points": 89
+     "points": 89,
+     "brand": "SmackDown",
+     "previous": 267
     },
     {
      "name": "Wrestler K",
-     "points": 43
+     "points": 43,
+     "brand": "RAW",
+     "previous": 230
     },
     {
      "name": "Wrestler L",
-     "points": 43
+     "points": 43,
+     "brand": "SmackDown",
+     "previous": 193
     }
-   ]
+   ],
+   "id": "demo4"
   },
   {
    "name": "Count Out Crew",
    "roster": [
     {
      "name": "Wrestler M",
-     "points": 89
+     "points": 89,
+     "brand": "RAW",
+     "previous": 256
     },
     {
      "name": "Wrestler N",
-     "points": 43
+     "points": 43,
+     "brand": "SmackDown",
+     "previous": 219
     },
     {
      "name": "Wrestler O",
-     "points": 43
+     "points": 43,
+     "brand": "RAW",
+     "previous": 182
     }
-   ]
+   ],
+   "id": "demo5"
   },
   {
    "name": "Heel Turn Harry",
    "roster": [
     {
      "name": "Wrestler P",
-     "points": 59
+     "points": 59,
+     "brand": "SmackDown",
+     "previous": 245
     },
     {
      "name": "Wrestler Q",
-     "points": 28
+     "points": 28,
+     "brand": "RAW",
+     "previous": 208
     },
     {
      "name": "Wrestler R",
-     "points": 28
+     "points": 28,
+     "brand": "SmackDown",
+     "previous": 171
     }
-   ]
+   ],
+   "id": "demo6"
   }
  ],
  "shows": [
@@ -147,6 +189,32 @@
     "Count Out Crew": 70,
     "Heel Turn Harry": 40
    }
+  }
+ ],
+ "undrafted": [
+  {
+   "name": "Wrestler S",
+   "brand": "RAW",
+   "points": 40,
+   "previous": 120
+  },
+  {
+   "name": "Wrestler T",
+   "brand": "SmackDown",
+   "points": 31,
+   "previous": 100
+  },
+  {
+   "name": "Wrestler U",
+   "brand": "RAW",
+   "points": 22,
+   "previous": 80
+  },
+  {
+   "name": "Wrestler V",
+   "brand": "SmackDown",
+   "points": 13,
+   "previous": 60
   }
  ]
 }

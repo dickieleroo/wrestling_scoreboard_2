@@ -18,7 +18,7 @@ h1{font-size:clamp(24px,5.4vw,48px);line-height:1.25;text-shadow:4px 4px 0 var(-
 h2{font-size:clamp(16px,2.6vw,22px);line-height:1.4;margin-bottom:18px;color:var(--gold)}
 p{margin:0}
 a{color:var(--gold)}
-a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .in{max-width:1080px;margin:auto;padding:32px 16px}
 header{background:var(--deep)}
 header .in{display:grid;grid-template-columns:3fr 2fr;gap:24px;align-items:center}
@@ -39,8 +39,14 @@ tbody tr{border-top:3px solid var(--deep)}
 .scroll{overflow-x:auto}
 .scroll th,.scroll td{white-space:nowrap}
 .dark{background:var(--deep)}.dark tbody tr{border-color:var(--mat)}
-details{border-top:3px solid var(--deep)}summary{cursor:pointer;padding:12px 0;min-height:44px}
-details ul{list-style:none;margin:0;padding:0 12px 16px 24px}li{display:flex;justify-content:space-between;gap:16px}
+nav{background:var(--deep);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px}
+nav a{padding:12px 16px;color:#fff;text-decoration:none;border-bottom:5px solid #0000}nav a[aria-current]{color:var(--gold);border-color:var(--gold)}
+#rank tbody tr{cursor:pointer}#rank td a{color:inherit;display:inline-block;padding:4px 0;margin-right:8px}#rank tbody tr:not(.first):hover{background:#2438c4}
+small{display:block;font-size:20px;color:#c9d2ff}.gone{opacity:.7}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.tools label{flex:1 1 200px}
+input,select{display:block;width:100%;min-height:46px;font:inherit;color:#fff;background:var(--deep);border:2px solid #fff;border-radius:0;padding:4px 10px}
+input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main p+table,main p+.scroll{margin-top:14px}#board h2~p{margin-bottom:8px}
 @media(max-width:640px){header .in{grid-template-columns:1fr}header svg{max-width:320px}td,th{padding:8px 6px}#rank td{font-size:25px}
 .scroll .name{position:sticky;left:0;width:42vw;max-width:42vw;white-space:normal;background:var(--deep)}}
 #intro{background:var(--deep);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px 16px;text-align:center}
@@ -50,6 +56,7 @@ details ul{list-style:none;margin:0;padding:0 12px 16px 24px}li{display:flex;jus
 #act{min-height:92px;display:grid;justify-items:center;align-content:start;gap:8px}
 button{font:inherit;color:var(--ink);background:none;border:0;text-decoration:underline;min-height:44px;padding:0 16px;cursor:pointer}
 #sound{position:fixed;right:8px;bottom:8px;z-index:2;background:var(--deep);border:2px solid #fff;text-decoration:none}
+.in-app #sound{position:absolute;top:8px;bottom:auto}.in-app #demo{padding-right:136px;min-height:60px}
 #login,#start{font:20px/1 "Press Start 2P","Courier New",monospace;text-decoration:none;color:#0a0f52;background:var(--gold);padding:18px 28px;box-shadow:0 6px 0 #a86f00}
 #login:active,#start:active{transform:translateY(4px);box-shadow:0 2px 0 #a86f00}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -72,18 +79,26 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <path fill="#fff" d="M31 9h2v2h-2zM30 11h4v1h-4zM26 12h12v2H26zM28 14h8v2h-8zM28 16h3v2h-3zM33 16h3v2h-3zM27 18h2v1h-2zM35 18h2v1h-2zM8 11h1v2H8zM52 11h1v2h-1zM22 6h2v2h-2zM26 3h4v1h-4z"/>
 </svg><p id="champ" hidden>Current champion<b></b></p></div></div></header>
 <div class="ropes"></div>
+<nav id="nav" aria-label="Pages"><a id="nl" href="#scores">Leaderboard</a><a id="nu" href="#undrafted">Undrafted</a></nav>
 <main>
+<div id="home">
 <section id="msg" class="in"><h2 id="msgh">Loading</h2><p id="clock" class="big" hidden></p><p id="msgp"></p></section>
 <div id="board" hidden>
-<section class="in"><h2>Current standings</h2><p id="note" hidden></p><table id="rank"><thead><tr><th>#</th><th>Team</th><th class="n">Last show</th><th class="n">Total</th></tr></thead><tbody></tbody></table></section>
+<section class="in"><h2>Leaderboard</h2><p>Choose a team to see its roster.</p><p id="note" hidden></p><table id="rank"><thead><tr><th>#</th><th>Team</th><th class="n">Last show</th><th class="n">Total</th></tr></thead><tbody></tbody></table></section>
 <section class="dark" id="showsec"><div class="in"><h2>Points by show</h2><div class="scroll" tabindex="0" role="region" aria-label="Points by show"><table id="shows"></table></div></div></section>
-<section class="in" id="rostersec"><h2>Rosters</h2><div id="rosters"></div></section>
-</div></main>
+</div></div>
+<section id="team" class="in" hidden><h2 id="tname"></h2><p id="tinfo"></p>
+<table><thead><tr><th>Wrestler</th><th class="n">Season</th><th class="n">Last season</th></tr></thead><tbody id="troster"></tbody></table>
+<p style="margin-top:20px"><a id="tback" href="#scores">Back to the leaderboard</a></p></section>
+<section id="undrafted" class="in" hidden><h2>Undrafted wrestlers</h2><p id="uinfo"></p>
+<div class="tools"><label for="uq">Search<input id="uq" type="search" autocomplete="off"></label><label for="ub">Brand<select id="ub"><option value="">All brands</option></select></label><label for="us">Sort by<select id="us"><option value="points">Season points</option><option value="previous">Last season points</option><option value="name">Name</option></select></label></div>
+<table><thead><tr><th>Wrestler</th><th class="n">Season</th><th class="n">Last season</th></tr></thead><tbody id="ulist"></tbody></table></section>
+</main>
 <footer class="dark"><div class="in"><p id="upd"></p><p id="checked" role="status"></p><p><a id="link" href="https://wwe.dropthebelt.com/go/l/5781">Open the league on DropTheBelt</a></p><p id="trydemo"><a href="#demo">See a demo with made-up scores</a></p></div></footer>
 </div>
 <script>{
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
-let draft=0, start='', waiting=false;
+let D=null, demo=false, draft=0, start='', waiting=false;
 const day=s=>new Date(s+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
 function tick(){
   if(!waiting)return;
@@ -95,7 +110,7 @@ function tick(){
   if(live)$('clock').textContent=`${Math.floor(s/86400)}d ${Math.floor(s/3600)%24}h ${Math.floor(s/60)%60}m ${s%60}s`;
 }
 function show(d){
-  const L=d.league, S=[...d.shows].sort((a,b)=>b.date.localeCompare(a.date)), last=S[0];
+  D=d; const L=d.league, S=[...d.shows].sort((a,b)=>b.date.localeCompare(a.date)), last=S[0];
   $('season').textContent=`${L.name}, ${L.season}`;
   $('champ').hidden=!L.champion; $('champ').lastElementChild.textContent=L.champion??'';
   $('link').href=/^https:/.test(L.url)?L.url:'#';
@@ -105,22 +120,46 @@ function show(d){
   $('msg').hidden=!waiting; $('board').hidden=!d.teams.length; tick();
   const T=d.teams.map(t=>({...t,total:t.points??S.reduce((n,s)=>n+(s.scores[t.name]??0),0)})).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
   $('rank').tBodies[0].innerHTML=T.map(t=>{const r=1+T.filter(x=>x.total>t.total).length;
-    return `<tr class="${r==1&&t.total>0?'first':''}"><td>${T[0].total>0?r:'-'}</td><td>${esc(t.name)}${t.name==L.champion?' <span class="ch">Champion</span>':''}</td><td class="n">${esc(last?.scores[t.name]??'-')}</td><td class="n">${esc(t.total)}</td></tr>`}).join('');
+    return `<tr data-h="#team-${esc(t.id)}" class="${r==1&&t.total>0?'first':''}"><td>${T[0].total>0?r:'-'}</td><td><a href="#team-${esc(t.id)}">${esc(t.name)}</a>${t.name==L.champion?' <span class="ch">Champion</span>':''}</td><td class="n">${esc(last?.scores[t.name]??'-')}</td><td class="n">${esc(t.total)}</td></tr>`}).join('');
   $('showsec').hidden=!S.length;
   $('shows').innerHTML=`<thead><tr><th class="name">Team</th>${S.map(s=>`<th class="n">${esc(s.name)}<br>${esc(day(s.date))}</th>`).join('')}</tr></thead><tbody>${T.map(t=>`<tr><td class="name">${esc(t.name)}</td>${S.map(s=>`<td class="n">${esc(s.scores[t.name]??'-')}</td>`).join('')}</tr>`).join('')}</tbody>`;
-  const R=T.filter(t=>t.roster?.length), open=new Set([...document.querySelectorAll('details[open]')].map(e=>e.dataset.t));
-  $('rostersec').hidden=!R.length;
-  $('rosters').innerHTML=R.map(t=>`<details data-t="${esc(t.name)}" ${open.has(t.name)?'open':''}><summary>${esc(t.name)}</summary><ul>${[...t.roster].sort((a,b)=>b.points-a.points).map(w=>`<li><span>${esc(w.name)}</span><span>${esc(w.points)}</span></li>`).join('')}</ul></details>`).join('');
+  // Only offer brands that still have someone available
+  const brands=[...new Set((d.undrafted??[]).map(w=>w.brand))].sort(), was=$('ub').value;
+  $('ub').innerHTML='<option value="">All brands</option>'+brands.map(b=>`<option>${esc(b)}</option>`).join(''); $('ub').value=brands.includes(was)?was:'';
+  D.ranked=T; view();
 }
+const by=k=>(a,b)=>k=='name'?a.name.localeCompare(b.name):b[k]-a[k]||b.points-a.points||b.previous-a.previous||a.name.localeCompare(b.name);
+const rows=l=>l.map(w=>`<tr class="${w.left?'gone':''}"><td>${esc(w.name)}<small>${esc(w.brand)}${w.left?`${w.brand?', ':''}left after ${esc(day(w.left))}`:''}</small></td><td class="n">${esc(w.points)}</td><td class="n">${esc(w.previous)}</td></tr>`).join('');
+function view(){
+  const h=location.hash, id=h.startsWith('#team-')?h.slice(6):null, t=id&&D?.ranked.find(t=>t.id==id), un=h=='#undrafted';
+  $('home').hidden=!!t||un; $('team').hidden=!t; $('undrafted').hidden=!un;
+  $('nl').href=$('tback').href=demo?'#demo':'#scores';
+  un?$('nl').removeAttribute('aria-current'):$('nl').setAttribute('aria-current','page'); un?$('nu').setAttribute('aria-current','page'):$('nu').removeAttribute('aria-current');
+  if(t){
+    const now=t.roster.filter(w=>!w.left).sort(by('points')), gone=t.roster.filter(w=>w.left).sort(by('points'));
+    $('tname').textContent=t.name;
+    $('tinfo').textContent=`${t.total} points${t.total>0?`, number ${1+D.ranked.filter(x=>x.total>t.total).length} of ${D.ranked.length}`:''}. Season points count only while on this team.`;
+    $('troster').innerHTML=now.length?rows([...now,...gone]):'<tr><td colspan="3">No wrestlers drafted yet.</td></tr>';
+  }
+  if(un&&D){
+    const all=D.undrafted??[], q=$('uq').value.trim().toLowerCase(), b=$('ub').value;
+    const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const l=all.filter(w=>(!b||w.brand==b)&&plain(w.name).includes(plain(q))).sort(by($('us').value));
+    $('uinfo').textContent=`${l.length==all.length?all.length:`${l.length} of ${all.length}`} available. Check DropTheBelt before you trade, because this list can be a few hours old.`;
+    $('ulist').innerHTML=l.length?rows(l):'<tr><td colspan="3">No wrestlers match.</td></tr>';
+  }
+}
+$('rank').onclick=e=>{const r=e.target.closest('tr[data-h]');if(r&&!e.target.closest('a'))location.hash=r.dataset.h};
+for(const i of ['uq','ub','us'])$(i).addEventListener('input',view);
 async function load(){
-  const demo=location.hash=='#demo';
+  const want=demo;
   $('checked').textContent='Refreshing scores';
   $('demo').hidden=!demo; $('trydemo').hidden=demo;
   try{
     const r=await fetch(demo?'data/demo.json':'data/league.json',{cache:'no-cache'});
     if(!r.ok)throw Error(r.status);
     const d=await r.json();
-    if(demo==(location.hash=='#demo')){show(d);$('checked').textContent='Page refreshed at '+new Date().toLocaleTimeString(undefined,{timeStyle:'short'})+'.'}
+    if(want==demo){show(d);$('checked').textContent='Page refreshed at '+new Date().toLocaleTimeString(undefined,{timeStyle:'short'})+'.'}
   }catch(e){
     console.error(e); $('checked').textContent='Could not refresh. Showing the last scores loaded.';
     if(!$('season').textContent){$('msgh').textContent='Scores could not load';$('msgp').textContent='Refresh the page to try again.'}
@@ -230,10 +269,13 @@ $('start').onclick=()=>{
 $('skip').onclick=()=>{cancelAnimationFrame(raf);draw(END);ready()};
 $('login').onclick=()=>{bell(); music(1); location.hash='scores'};
 
-const inside=()=>['#scores','#demo'].includes(location.hash);
+const inside=()=>/^#(scores|demo|undrafted|team-.+)$/.test(location.hash);
 function route(){
+  const h=location.hash, first=$('app').hidden;
+  if(h=='#demo'||h=='#scores')demo=h=='#demo';
+  document.body.classList.toggle('in-app',inside());
   $('intro').hidden=inside(); $('app').hidden=!inside(); scrollTo(0,0);
-  if(inside()){cancelAnimationFrame(raf);load()}else{hush();poster()}
+  if(inside()){cancelAnimationFrame(raf);view();if(/^#(team-|undrafted)/.test(h)){$('nav').scrollIntoView();if(!first)return}load()}else{hush();poster()}
 }
 addEventListener('hashchange',route); route(); setInterval(()=>inside()&&load(),3e5); setInterval(tick,1000);
 }</script></body></html>

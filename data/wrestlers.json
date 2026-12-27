@@ -1,0 +1,954 @@
+{
+ "now": {
+  "adam-pearce": {
+   "name": "Adam Pearce",
+   "brand": "RAW",
+   "points": 0
+  },
+  "aero-star": {
+   "name": "Aero Star",
+   "brand": "AAA",
+   "points": 0
+  },
+  "aj-lee": {
+   "name": "AJ Lee",
+   "brand": "Superstar",
+   "points": 0
+  },
+  "akira-tozawa": {
+   "name": "Akira Tozawa",
+   "brand": "RAW",
+   "points": 0
+  },
+  "alexa-bliss": {
+   "name": "Alexa Bliss",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "angel-garza": {
+   "name": "Angel",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "angelo-dawkins": {
+   "name": "Angelo Dawkins",
+   "brand": "RAW",
+   "points": 0
+  },
+  "asuka": {
+   "name": "Asuka",
+   "brand": "RAW",
+   "points": 0
+  },
+  "austin-theory": {
+   "name": "Austin Theory",
+   "brand": "RAW",
+   "points": 0
+  },
+  "axiom": {
+   "name": "Axiom",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "bad-bunny": {
+   "name": "Bad Bunny",
+   "brand": "Superstar",
+   "points": 0
+  },
+  "baron-corbin": {
+   "name": "Baron Corbin",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "bayley": {
+   "name": "Bayley",
+   "brand": "RAW",
+   "points": 0
+  },
+  "becky-lynch": {
+   "name": "Becky Lynch",
+   "brand": "RAW",
+   "points": 0
+  },
+  "berto": {
+   "name": "Berto",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "b-fab": {
+   "name": "B-Fab",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "bianca-belair": {
+   "name": "Bianca Belair",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "big-cass": {
+   "name": "Big Cass",
+   "brand": "Superstar",
+   "points": 0
+  },
+  "blake-monroe": {
+   "name": "Blake Monroe",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "brad-baylor": {
+   "name": "Brad Baylor",
+   "brand": "NXT",
+   "points": 0
+  },
+  "brie-bella": {
+   "name": "Brie Bella",
+   "brand": "Superstar",
+   "points": 0
+  },
+  "brock-lesnar": {
+   "name": "Brock Lesnar",
+   "brand": "Superstar",
+   "points": 0
+  },
+  "bron-breakker": {
+   "name": "Bron Breakker",
+   "brand": "RAW",
+   "points": 0
+  },
+  "bronco-nima": {
+   "name": "Bronco Nima",
+   "brand": "RAW",
+   "points": 0
+  },
+  "bronson-reed": {
+   "name": "Bronson Reed",
+   "brand": "RAW",
+   "points": 0
+  },
+  "candice-larae": {
+   "name": "Candice LaRae",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "carmelo-hayes": {
+   "name": "Carmelo Hayes",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "chad-gable": {
+   "name": "Chad Gable",
+   "brand": "RAW",
+   "points": 0
+  },
+  "charlotte-flair": {
+   "name": "Charlotte Flair",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "chelsea-green": {
+   "name": "Chelsea Green",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "chik-tormenta": {
+   "name": "Chik Tormenta",
+   "brand": "AAA",
+   "points": 0
+  },
+  "cm-punk": {
+   "name": "CM Punk",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "cody-rhodes": {
+   "name": "Cody Rhodes",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "cruz-del-toro": {
+   "name": "Cruz Del Toro",
+   "brand": "RAW",
+   "points": 0
+  },
+  "cruz-montana": {
+   "name": "Cruz Montana",
+   "brand": "NXT",
+   "points": 0
+  },
+  "dalys": {
+   "name": "Dalys",
+   "brand": "AAA",
+   "points": 0
+  },
+  "damian-priest": {
+   "name": "Damian Priest",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "danhausen": {
+   "name": "Danhausen",
+   "brand": "Superstar",
+   "points": 0
+  },
+  "dolph-ziggler": {
+   "name": "Dolph Ziggler",
+   "brand": "Superstar",
+   "points": 0
+  },
+  "dominik-mysterio": {
+   "name": "Dominik Mysterio",
+   "brand": "RAW",
+   "points": 0
+  },
+  "dorian-van-dux": {
+   "name": "Dorian Van Dux",
+   "brand": "NXT",
+   "points": 0
+  },
+  "dragon-lee": {
+   "name": "Dragon Lee",
+   "brand": "RAW",
+   "points": 0
+  },
+  "drew-mcintyre": {
+   "name": "Drew McIntyre",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "el-fiscal": {
+   "name": "El Fiscal",
+   "brand": "AAA",
+   "points": 0
+  },
+  "el-hijo-de-dr-wagner-jr": {
+   "name": "El Hijo de Dr. Wagner Jr.",
+   "brand": "AAA",
+   "points": 0
+  },
+  "el-hijo-del-vikingo": {
+   "name": "El Hijo del Vikingo",
+   "brand": "AAA",
+   "points": 0
+  },
+  "elton-prince": {
+   "name": "Elton Prince",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "erik": {
+   "name": "Erik",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "ethan-page": {
+   "name": "Ethan Page",
+   "brand": "RAW",
+   "points": 0
+  },
+  "fallon-henley": {
+   "name": "Fallon Henley",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "finn-balor": {
+   "name": "Finn Bálor",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "flammer": {
+   "name": "Flammer",
+   "brand": "AAA",
+   "points": 0
+  },
+  "giulia": {
+   "name": "Giulia",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "grayson-waller": {
+   "name": "Grayson Waller",
+   "brand": "RAW",
+   "points": 0
+  },
+  "gunther": {
+   "name": "Gunther",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "haku": {
+   "name": "Haku",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "hank-walker": {
+   "name": "Hank Walker",
+   "brand": "NXT",
+   "points": 0
+  },
+  "ishowspeed": {
+   "name": "iShowSpeed",
+   "brand": "Superstar",
+   "points": 0
+  },
+  "ivar": {
+   "name": "Ivar",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "ivy-nile": {
+   "name": "Ivy Nile",
+   "brand": "RAW",
+   "points": 0
+  },
+  "iyo-sky": {
+   "name": "IYO SKY",
+   "brand": "RAW",
+   "points": 0
+  },
+  "izzi-dame": {
+   "name": "Izzi Dame",
+   "brand": "NXT",
+   "points": 0
+  },
+  "jackson-drake": {
+   "name": "Jackson Drake",
+   "brand": "NXT",
+   "points": 0
+  },
+  "jacob-fatu": {
+   "name": "Jacob Fatu",
+   "brand": "RAW",
+   "points": 0
+  },
+  "jacy-jayne": {
+   "name": "Jacy Jayne",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "jade-cargill": {
+   "name": "Jade Cargill",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "jaida-parker": {
+   "name": "Jaida Parker",
+   "brand": "RAW",
+   "points": 0
+  },
+  "jd-mcdonagh": {
+   "name": "JD McDonagh",
+   "brand": "RAW",
+   "points": 0
+  },
+  "jevon-evans": {
+   "name": "Je'von Evans",
+   "brand": "RAW",
+   "points": 0
+  },
+  "jey-uso": {
+   "name": "Jey Uso",
+   "brand": "RAW",
+   "points": 0
+  },
+  "jimmy-uso": {
+   "name": "Jimmy Uso",
+   "brand": "RAW",
+   "points": 0
+  },
+  "joaquin-wilde": {
+   "name": "Joaquin Wilde",
+   "brand": "RAW",
+   "points": 0
+  },
+  "joe-hendry": {
+   "name": "Joe Hendry",
+   "brand": "RAW",
+   "points": 0
+  },
+  "johnny-gargano": {
+   "name": "Johnny Gargano",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "jordynne-grace": {
+   "name": "Jordynne Grace",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "josh-briggs": {
+   "name": "Josh Briggs",
+   "brand": "NXT",
+   "points": 0
+  },
+  "kelani-jordan": {
+   "name": "Kelani Jordan",
+   "brand": "NXT",
+   "points": 0
+  },
+  "kendal-grey": {
+   "name": "Kendal Grey",
+   "brand": "NXT",
+   "points": 0
+  },
+  "kevin-owens": {
+   "name": "Kevin Owens",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "kiana-james": {
+   "name": "Kiana James",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "kit-wilson": {
+   "name": "Kit Wilson",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "kyoki": {
+   "name": "Kyoki",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "la-catalina": {
+   "name": "La Catalina",
+   "brand": "AAA",
+   "points": 0
+  },
+  "la-hiedra": {
+   "name": "La Hiedra",
+   "brand": "AAA",
+   "points": 0
+  },
+  "la-knight": {
+   "name": "LA Knight",
+   "brand": "RAW",
+   "points": 0
+  },
+  "la-parka": {
+   "name": "La Parka",
+   "brand": "AAA",
+   "points": 0
+  },
+  "lainey-reid": {
+   "name": "Lainey Reid",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "laredo-kid": {
+   "name": "Laredo Kid",
+   "brand": "AAA",
+   "points": 0
+  },
+  "lash-legend": {
+   "name": "Lash Legend",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "leon-slater": {
+   "name": "Leon Slater",
+   "brand": "TNA",
+   "points": 0
+  },
+  "lil-yachty": {
+   "name": "Lil Yachty",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "lince-dorado": {
+   "name": "Lince Dorado",
+   "brand": "Superstar",
+   "points": 0
+  },
+  "liv-morgan": {
+   "name": "Liv Morgan",
+   "brand": "RAW",
+   "points": 0
+  },
+  "lizzy-rain": {
+   "name": "Lizzy Rain",
+   "brand": "NXT",
+   "points": 0
+  },
+  "logan-paul": {
+   "name": "Logan Paul",
+   "brand": "RAW",
+   "points": 0
+  },
+  "lola-vice": {
+   "name": "Lola Vice",
+   "brand": "RAW",
+   "points": 0
+  },
+  "lucien-price": {
+   "name": "Lucien Price",
+   "brand": "RAW",
+   "points": 0
+  },
+  "ludwig-kaiser": {
+   "name": "Ludwig Kaiser \"El Grande Americano\"",
+   "brand": "RAW",
+   "points": 0
+  },
+  "lyra-valkyria": {
+   "name": "Lyra Valkyria",
+   "brand": "RAW",
+   "points": 0
+  },
+  "matt-cardona": {
+   "name": "Matt Cardona",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "maxxine-dupri": {
+   "name": "Maxxine Dupri",
+   "brand": "RAW",
+   "points": 0
+  },
+  "michin": {
+   "name": "Michin",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "minihausen": {
+   "name": "MiniHausen",
+   "brand": "Superstar",
+   "points": 0
+  },
+  "montez-ford": {
+   "name": "Montez Ford",
+   "brand": "RAW",
+   "points": 0
+  },
+  "mr-iguana": {
+   "name": "Mr. Iguana",
+   "brand": "AAA",
+   "points": 0
+  },
+  "myka-lockwood": {
+   "name": "Myka Lockwood",
+   "brand": "NXT",
+   "points": 0
+  },
+  "myles-borne": {
+   "name": "Myles Borne",
+   "brand": "NXT",
+   "points": 0
+  },
+  "naomi": {
+   "name": "Naomi",
+   "brand": "RAW",
+   "points": 0
+  },
+  "nathan-frazer": {
+   "name": "Nathan Frazer",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "nattie": {
+   "name": "Nattie",
+   "brand": "RAW",
+   "points": 0
+  },
+  "nia-jax": {
+   "name": "Nia Jax",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "nick-aldis": {
+   "name": "Nick Aldis",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "nikki-bella": {
+   "name": "Nikki Bella",
+   "brand": "Superstar",
+   "points": 0
+  },
+  "noam-dar": {
+   "name": "Noam Dar",
+   "brand": "NXT UK",
+   "points": 0
+  },
+  "oba-femi": {
+   "name": "Oba Femi",
+   "brand": "Superstar",
+   "points": 0
+  },
+  "octagn-jr": {
+   "name": "Octagón Jr.",
+   "brand": "AAA",
+   "points": 0
+  },
+  "otis": {
+   "name": "Otis",
+   "brand": "RAW",
+   "points": 0
+  },
+  "pagano": {
+   "name": "Pagano",
+   "brand": "AAA",
+   "points": 0
+  },
+  "paige": {
+   "name": "Paige",
+   "brand": "Superstar",
+   "points": 0
+  },
+  "paul-heyman": {
+   "name": "Paul Heyman",
+   "brand": "RAW",
+   "points": 0
+  },
+  "penta": {
+   "name": "Penta",
+   "brand": "RAW",
+   "points": 0
+  },
+  "pete-dunne-rayo": {
+   "name": "Pete \"RAYO\" Dunne",
+   "brand": "RAW",
+   "points": 0
+  },
+  "piper-niven": {
+   "name": "Piper Niven",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "psycho-clown": {
+   "name": "Psycho Clown",
+   "brand": "AAA",
+   "points": 0
+  },
+  "randy-orton": {
+   "name": "Randy Orton",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "raquel-rodriguez": {
+   "name": "Raquel Rodriguez",
+   "brand": "RAW",
+   "points": 0
+  },
+  "rey-fenix": {
+   "name": "Rey Fenix",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "rey-mysterio": {
+   "name": "Rey Mysterio",
+   "brand": "RAW",
+   "points": 0
+  },
+  "rhea-ripley": {
+   "name": "Rhea Ripley",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "ricky-saints": {
+   "name": "Ricky Saints",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "ricky-smokes": {
+   "name": "Ricky Smokes",
+   "brand": "NXT",
+   "points": 0
+  },
+  "roman-reigns": {
+   "name": "Roman Reigns",
+   "brand": "RAW",
+   "points": 0
+  },
+  "romeo-moreno": {
+   "name": "Romeo Moreno",
+   "brand": "NXT",
+   "points": 0
+  },
+  "roxanne-perez": {
+   "name": "Roxanne Perez",
+   "brand": "RAW",
+   "points": 0
+  },
+  "royce-keys": {
+   "name": "Royce Keys",
+   "brand": "RAW",
+   "points": 0
+  },
+  "r-truth": {
+   "name": "R-Truth",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "rusev": {
+   "name": "Rusev",
+   "brand": "RAW",
+   "points": 0
+  },
+  "sami-zayn": {
+   "name": "Sami Zayn",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "sean-legacy": {
+   "name": "Sean Legacy",
+   "brand": "NXT",
+   "points": 0
+  },
+  "seth-rollins": {
+   "name": "Seth \"Freakin\" Rollins",
+   "brand": "RAW",
+   "points": 0
+  },
+  "shiloh-hill": {
+   "name": "Shiloh Hill",
+   "brand": "NXT",
+   "points": 0
+  },
+  "shinsuke-nakamura": {
+   "name": "Shinsuke Nakamura",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "sol-ruca": {
+   "name": "Sol Ruca",
+   "brand": "RAW",
+   "points": 0
+  },
+  "solo-sikoa": {
+   "name": "Solo Sikoa",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "stephanie-vaquer": {
+   "name": "Stephanie Vaquer",
+   "brand": "RAW",
+   "points": 0
+  },
+  "talla-tonga": {
+   "name": "Talla Tonga",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "tama-tonga": {
+   "name": "Tama Tonga",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "tank-ledger": {
+   "name": "Tank Ledger",
+   "brand": "NXT",
+   "points": 0
+  },
+  "tatum-paxley": {
+   "name": "Tatum Paxley",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "the-miz": {
+   "name": "The Miz",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "tiffany-stratton": {
+   "name": "Tiffany Stratton",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "tony-dangelo": {
+   "name": "Tony D'Angelo",
+   "brand": "NXT",
+   "points": 0
+  },
+  "trick-williams": {
+   "name": "Trick Williams",
+   "brand": "SmackDown",
+   "points": 0
+  },
+  "trish-stratus": {
+   "name": "Trish Stratus",
+   "brand": "Legend",
+   "points": 0
+  },
+  "tyler-bate-azul": {
+   "name": "Tyler \"BRAVO\" Bate",
+   "brand": "RAW",
+   "points": 0
+  },
+  "wren-sinclair": {
+   "name": "Wren Sinclair",
+   "brand": "NXT",
+   "points": 0
+  },
+  "zaria": {
+   "name": "Zaria",
+   "brand": "NXT",
+   "points": 0
+  },
+  "zilla-fatu": {
+   "name": "Zilla Fatu",
+   "brand": "NXT",
+   "points": 0
+  }
+ },
+ "before": {
+  "penta": 568,
+  "sami-zayn": 515,
+  "chelsea-green": 397,
+  "liv-morgan": 392,
+  "jevon-evans": 347,
+  "cody-rhodes": 346,
+  "tiffany-stratton": 344,
+  "roman-reigns": 343,
+  "rey-fenix": 327,
+  "chad-gable": 314,
+  "lucien-price": 307,
+  "cm-punk": 303,
+  "bronco-nima": 291,
+  "jacy-jayne": 289,
+  "bron-breakker": 285,
+  "bayley": 271,
+  "kevin-owens": 268,
+  "trick-williams": 266,
+  "alexa-bliss": 264,
+  "carmelo-hayes": 245,
+  "iyo-sky": 240,
+  "tatum-paxley": 235,
+  "stephanie-vaquer": 232,
+  "royce-keys": 219,
+  "ethan-page": 209,
+  "oba-femi": 206,
+  "solo-sikoa": 201,
+  "gunther": 200,
+  "jey-uso": 195,
+  "raquel-rodriguez": 190,
+  "roxanne-perez": 189,
+  "cruz-montana": 178,
+  "jimmy-uso": 169,
+  "charlotte-flair": 161,
+  "la-knight": 160,
+  "talla-tonga": 160,
+  "dragon-lee": 158,
+  "b-fab": 156,
+  "damian-priest": 156,
+  "tama-tonga": 155,
+  "michin": 149,
+  "finn-balor": 146,
+  "lash-legend": 144,
+  "jade-cargill": 143,
+  "jacob-fatu": 141,
+  "lil-yachty": 138,
+  "bronson-reed": 136,
+  "rey-mysterio": 135,
+  "seth-rollins": 133,
+  "jd-mcdonagh": 130,
+  "austin-theory": 128,
+  "dominik-mysterio": 128,
+  "baron-corbin": 114,
+  "ivar": 112,
+  "randy-orton": 109,
+  "blake-monroe": 108,
+  "sol-ruca": 108,
+  "fallon-henley": 101,
+  "becky-lynch": 99,
+  "lainey-reid": 98,
+  "erik": 97,
+  "ludwig-kaiser": 91,
+  "lola-vice": 85,
+  "nia-jax": 83,
+  "shinsuke-nakamura": 83,
+  "jaida-parker": 79,
+  "paige": 79,
+  "logan-paul": 77,
+  "kyoki": 73,
+  "big-cass": 69,
+  "maxxine-dupri": 64,
+  "lyra-valkyria": 60,
+  "candice-larae": 59,
+  "adam-pearce": 55,
+  "zilla-fatu": 55,
+  "ricky-saints": 54,
+  "nick-aldis": 52,
+  "johnny-gargano": 49,
+  "kelani-jordan": 40,
+  "giulia": 39,
+  "haku": 39,
+  "kendal-grey": 35,
+  "wren-sinclair": 35,
+  "joe-hendry": 32,
+  "nikki-bella": 32,
+  "the-miz": 29,
+  "angelo-dawkins": 27,
+  "montez-ford": 27,
+  "kit-wilson": 22,
+  "paul-heyman": 21,
+  "otis": 20,
+  "r-truth": 15,
+  "danhausen": 13,
+  "brad-baylor": 10,
+  "jackson-drake": 10,
+  "myka-lockwood": 10,
+  "ricky-smokes": 10,
+  "shiloh-hill": 10,
+  "zaria": 10,
+  "matt-cardona": 8,
+  "akira-tozawa": 7,
+  "nathan-frazer": 7,
+  "axiom": 5,
+  "dorian-van-dux": 5,
+  "flammer": 5,
+  "hank-walker": 5,
+  "izzi-dame": 5,
+  "la-hiedra": 5,
+  "la-parka": 5,
+  "lizzy-rain": 5,
+  "minihausen": 5,
+  "mr-iguana": 5,
+  "myles-borne": 5,
+  "noam-dar": 5,
+  "romeo-moreno": 5,
+  "sean-legacy": 5,
+  "tank-ledger": 5,
+  "tony-dangelo": 5,
+  "aero-star": 0,
+  "aj-lee": 0,
+  "angel-garza": 0,
+  "asuka": 0,
+  "bad-bunny": 0,
+  "berto": 0,
+  "bianca-belair": 0,
+  "brie-bella": 0,
+  "brock-lesnar": 0,
+  "chik-tormenta": 0,
+  "cruz-del-toro": 0,
+  "dalys": 0,
+  "dolph-ziggler": 0,
+  "drew-mcintyre": 0,
+  "el-fiscal": 0,
+  "el-hijo-de-dr-wagner-jr": 0,
+  "el-hijo-del-vikingo": 0,
+  "elton-prince": 0,
+  "grayson-waller": 0,
+  "ishowspeed": 0,
+  "ivy-nile": 0,
+  "joaquin-wilde": 0,
+  "jordynne-grace": 0,
+  "josh-briggs": 0,
+  "kiana-james": 0,
+  "la-catalina": 0,
+  "laredo-kid": 0,
+  "leon-slater": 0,
+  "lince-dorado": 0,
+  "naomi": 0,
+  "nattie": 0,
+  "octagn-jr": 0,
+  "pagano": 0,
+  "pete-dunne-rayo": 0,
+  "piper-niven": 0,
+  "psycho-clown": 0,
+  "rhea-ripley": 0,
+  "rusev": 0,
+  "trish-stratus": 0,
+  "tyler-bate-azul": 0
+ }
+}
