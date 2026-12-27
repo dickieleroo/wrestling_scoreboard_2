@@ -3,11 +3,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Times are UTC. 10:03 PM Pacific on Friday, Saturday and Monday is the next day in UTC:
-    # 06:03 in winter, 05:03 once the clocks change in March. The other one is a harmless extra.
-    - cron: "3 5,6 * * 0,2,6"
-    # Hourly every evening, for Sunday events and shows finalized after 10 PM,
-    # plus a midday check for corrections
+    # Hourly every evening, for Sunday events and late results, plus a midday check for corrections.
+    # GitHub may delay or skip these. show-night.yml handles the 10 PM Pacific updates.
     - cron: "33 0-8,20 * * *"
   workflow_dispatch:
 permissions:

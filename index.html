@@ -75,7 +75,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <main>
 <section id="msg" class="in"><h2 id="msgh">Loading</h2><p id="clock" class="big" hidden></p><p id="msgp"></p></section>
 <div id="board" hidden>
-<section class="in"><h2>Current standings</h2><table id="rank"><thead><tr><th>#</th><th>Team</th><th class="n">Last show</th><th class="n">Total</th></tr></thead><tbody></tbody></table></section>
+<section class="in"><h2>Current standings</h2><p id="note" hidden></p><table id="rank"><thead><tr><th>#</th><th>Team</th><th class="n">Last show</th><th class="n">Total</th></tr></thead><tbody></tbody></table></section>
 <section class="dark" id="showsec"><div class="in"><h2>Points by show</h2><div class="scroll" tabindex="0" role="region" aria-label="Points by show"><table id="shows"></table></div></div></section>
 <section class="in" id="rostersec"><h2>Rosters</h2><div id="rosters"></div></section>
 </div></main>
@@ -101,6 +101,7 @@ function show(d){
   $('link').href=/^https:/.test(L.url)?L.url:'#';
   $('upd').textContent=d.updated?'Scores updated '+new Date(d.updated).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'No scores yet.';
   draft=Date.parse(L.draft); start=L.start; waiting=!d.teams.length||draft>Date.now();
+  $('note').hidden=waiting||S.length>0; $('note').textContent=`The draft is done. Scoring starts ${day(start)}.`;
   $('msg').hidden=!waiting; $('board').hidden=!d.teams.length; tick();
   const T=d.teams.map(t=>({...t,total:t.points??S.reduce((n,s)=>n+(s.scores[t.name]??0),0)})).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
   $('rank').tBodies[0].innerHTML=T.map(t=>{const r=1+T.filter(x=>x.total>t.total).length;
