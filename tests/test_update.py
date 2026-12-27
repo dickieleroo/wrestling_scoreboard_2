@@ -45,6 +45,7 @@ class Tests(unittest.TestCase):
         got = update.score(LEAGUE, teams, {})
         update.add_wrestlers(got, teams, now, {"penta": 50})
         self.assertEqual([(w["name"], w["previous"]) for w in got["undrafted"]], [("Je'von Evans", 0), ("Penta", 50)])
+        self.assertEqual(got["teams"][0]["roster"][0]["season"], 1020)
         self.assertEqual(got["teams"][0]["roster"][1]["left"], "2027-01-10")
 
 

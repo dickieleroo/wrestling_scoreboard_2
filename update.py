@@ -92,7 +92,7 @@ def add_wrestlers(result, teams, now, before):
         t["id"] = team["id"]
         for w, r in zip(t["roster"], team["roster"]):
             info = now.get(r["slug"], {})
-            w.update(brand=info.get("brand", ""), previous=before.get(r["slug"], 0))
+            w.update(brand=info.get("brand", ""), season=info.get("points", 0), previous=before.get(r["slug"], 0))
             if r["to"] != "9999-12-31":
                 w["left"] = r["to"]
             else:

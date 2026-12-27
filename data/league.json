@@ -22,42 +22,49 @@
      "name": "Penta",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 568
     },
     {
      "name": "CM Punk",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 303
     },
     {
      "name": "Dominik Mysterio",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 128
     },
     {
      "name": "Rey Mysterio",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 135
     },
     {
      "name": "Ricky Saints",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 54
     },
     {
      "name": "Jade Cargill",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 143
     },
     {
      "name": "JD McDonagh",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 130
     }
    ],
@@ -71,42 +78,49 @@
      "name": "Trick Williams",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 266
     },
     {
      "name": "Cruz Montana",
      "points": 0,
      "brand": "NXT",
+     "season": 0,
      "previous": 178
     },
     {
      "name": "Sami Zayn",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 515
     },
     {
      "name": "Montez Ford",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 27
     },
     {
      "name": "Baron Corbin",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 114
     },
     {
      "name": "Johnny Gargano",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 49
     },
     {
      "name": "Nia Jax",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 83
     }
    ],
@@ -120,42 +134,49 @@
      "name": "Chad Gable",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 314
     },
     {
      "name": "Bayley",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 271
     },
     {
      "name": "Finn Bálor",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 146
     },
     {
      "name": "Jacob Fatu",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 141
     },
     {
      "name": "Carmelo Hayes",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 245
     },
     {
      "name": "Zilla Fatu",
      "points": 0,
      "brand": "NXT",
+     "season": 0,
      "previous": 55
     },
     {
      "name": "Paige",
      "points": 0,
      "brand": "Superstar",
+     "season": 0,
      "previous": 79
     }
    ],
@@ -169,42 +190,49 @@
      "name": "Kevin Owens",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 268
     },
     {
      "name": "Roxanne Perez",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 189
     },
     {
      "name": "Royce Keys",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 219
     },
     {
      "name": "Solo Sikoa",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 201
     },
     {
      "name": "Becky Lynch",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 99
     },
     {
      "name": "Oba Femi",
      "points": 0,
      "brand": "Superstar",
+     "season": 0,
      "previous": 206
     },
     {
      "name": "Kelani Jordan",
      "points": 0,
      "brand": "NXT",
+     "season": 0,
      "previous": 40
     }
    ],
@@ -218,42 +246,49 @@
      "name": "Cody Rhodes",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 346
     },
     {
      "name": "Roman Reigns",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 343
     },
     {
      "name": "Seth \"Freakin\" Rollins",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 133
     },
     {
      "name": "Jacy Jayne",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 289
     },
     {
      "name": "Raquel Rodriguez",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 190
     },
     {
      "name": "Lola Vice",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 85
     },
     {
      "name": "Lizzy Rain",
      "points": 0,
      "brand": "NXT",
+     "season": 0,
      "previous": 5
     }
    ],
@@ -267,42 +302,49 @@
      "name": "Tiffany Stratton",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 344
     },
     {
      "name": "Je'von Evans",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 347
     },
     {
      "name": "Bron Breakker",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 285
     },
     {
      "name": "Tatum Paxley",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 235
     },
     {
      "name": "Lyra Valkyria",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 60
     },
     {
      "name": "Sol Ruca",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 108
     },
     {
      "name": "Austin Theory",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 128
     }
    ],
@@ -316,42 +358,49 @@
      "name": "Liv Morgan",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 392
     },
     {
      "name": "Damian Priest",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 156
     },
     {
      "name": "Blake Monroe",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 108
     },
     {
      "name": "Stephanie Vaquer",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 232
     },
     {
      "name": "Ethan Page",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 209
     },
     {
      "name": "Kendal Grey",
      "points": 0,
      "brand": "NXT",
+     "season": 0,
      "previous": 35
     },
     {
      "name": "Shiloh Hill",
      "points": 0,
      "brand": "NXT",
+     "season": 0,
      "previous": 10
     }
    ],
@@ -365,42 +414,49 @@
      "name": "Lucien Price",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 307
     },
     {
      "name": "Charlotte Flair",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 161
     },
     {
      "name": "LA Knight",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 160
     },
     {
      "name": "Jimmy Uso",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 169
     },
     {
      "name": "Danhausen",
      "points": 0,
      "brand": "Superstar",
+     "season": 0,
      "previous": 13
     },
     {
      "name": "Angelo Dawkins",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 27
     },
     {
      "name": "Jaida Parker",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 79
     }
    ],
@@ -414,42 +470,49 @@
      "name": "Bronco Nima",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 291
     },
     {
      "name": "Alexa Bliss",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 264
     },
     {
      "name": "Gunther",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 200
     },
     {
      "name": "Jey Uso",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 195
     },
     {
      "name": "Rey Fenix",
      "points": 0,
      "brand": "SmackDown",
+     "season": 0,
      "previous": 327
     },
     {
      "name": "Dragon Lee",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 158
     },
     {
      "name": "Ludwig Kaiser \"El Grande Americano\"",
      "points": 0,
      "brand": "RAW",
+     "season": 0,
      "previous": 91
     }
    ],
