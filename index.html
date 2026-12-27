@@ -56,7 +56,6 @@ main p+table,main p+.scroll{margin-top:14px}#board h2~p{margin-bottom:8px}
 #act{min-height:92px;display:grid;justify-items:center;align-content:start;gap:8px}
 button{font:inherit;color:var(--ink);background:none;border:0;text-decoration:underline;min-height:44px;padding:0 16px;cursor:pointer}
 #sound{position:fixed;right:8px;bottom:8px;z-index:2;background:var(--deep);border:2px solid #fff;text-decoration:none}
-.in-app #sound{position:absolute;top:8px;bottom:auto}.in-app #demo{padding-right:136px;min-height:60px}
 #login,#start{font:20px/1 "Press Start 2P","Courier New",monospace;text-decoration:none;color:#0a0f52;background:var(--gold);padding:18px 28px;box-shadow:0 6px 0 #a86f00}
 #login:active,#start:active{transform:translateY(4px);box-shadow:0 2px 0 #a86f00}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -185,15 +184,13 @@ const LEAD=[76,0,79,76,83,0,81,79, 76,0,79,76,84,0,83,79, 78,0,81,78,86,0,84,81,
  76,76,0,79,81,0,79,76, 79,79,0,83,86,0,83,79, 78,78,0,81,86,0,81,78, 75,0,78,0,83,82,83,0], ROOT=[40,36,38,40,40,43,38,35];
 const hz=m=>440*2**((m-69)/12), STEP=.19;
 function hush(fade=.05){clearInterval(timer);timer=0;if(tune){tune.gain.setTargetAtTime(0,ac.currentTime,fade);tune=null}}
-// loops: how many times through the tune, or endless when left out
-function music(loops=Infinity){try{
+function music(){try{
   audio(); hush();
   const g=tune=ac.createGain(); g.gain.value=.5; g.connect(out);
   const noise=ac.createBuffer(1,2205,22050), d=noise.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
   let n=0, t=ac.currentTime+.75;
   const fill=()=>{
     for(;t<ac.currentTime+.4;n++,t+=STEP){
-      if(n>=64*loops){clearInterval(timer);return}
       const i=n%64, k=n%8, m=LEAD[i], b=ROOT[i>>3];
       if(m){note(g,'square',hz(m),t,.2,.16);note(g,'square',hz(m-12),t,.14,.06)}
       note(g,'triangle',hz(k%2?b+12:b),t,.18,.5);
@@ -267,15 +264,14 @@ $('start').onclick=()=>{
   if(still.matches){draw(END);ready()}else raf=requestAnimationFrame(frame);
 };
 $('skip').onclick=()=>{cancelAnimationFrame(raf);draw(END);ready()};
-$('login').onclick=()=>{bell(); music(1); location.hash='scores'};
+$('login').onclick=()=>{hush(); bell(); location.hash='scores'};
 
 const inside=()=>/^#(scores|demo|undrafted|team-.+)$/.test(location.hash);
 function route(){
   const h=location.hash, first=$('app').hidden;
   if(h=='#demo'||h=='#scores')demo=h=='#demo';
-  document.body.classList.toggle('in-app',inside());
-  $('intro').hidden=inside(); $('app').hidden=!inside(); scrollTo(0,0);
-  if(inside()){cancelAnimationFrame(raf);view();if(/^#(team-|undrafted)/.test(h)){$('nav').scrollIntoView();if(!first)return}load()}else{hush();poster()}
+  $('intro').hidden=$('sound').hidden=inside(); $('app').hidden=!inside(); scrollTo(0,0);
+  if(inside()){cancelAnimationFrame(raf);hush();view();if(/^#(team-|undrafted)/.test(h)){$('nav').scrollIntoView();if(!first)return}load()}else{hush();poster()}
 }
 addEventListener('hashchange',route); route(); setInterval(()=>inside()&&load(),3e5); setInterval(tick,1000);
 }</script></body></html>
