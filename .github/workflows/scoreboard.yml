@@ -3,9 +3,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # Hourly every evening, for Sunday events and late results, plus a midday check for corrections.
-    # GitHub may delay or skip these. show-night.yml handles Friday, Saturday and Monday evenings.
-    - cron: "33 0-8,20 * * *"
+    # GitHub skips many scheduled runs and delays others by hours, so ask often.
+    # daily.yml and show-night.yml keep their own time once started.
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 permissions:
   contents: write

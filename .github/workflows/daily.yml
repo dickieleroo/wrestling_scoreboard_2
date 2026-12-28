@@ -1,15 +1,15 @@
 name: Daily update
 # Updates every day at 9:15 AM Pacific, just after overnight trades go through.
-# GitHub can start scheduled runs hours late, so this starts early and waits.
+# GitHub can skip scheduled runs or start them hours late, so this starts early and waits.
 on:
   schedule:
-    # Times are UTC: 5:37 AM and 7:37 AM Pacific in winter, an hour later in summer.
-    # The second is a spare in case GitHub skips the first.
-    - cron: "37 13 * * *"
-    - cron: "37 15 * * *"
+    # Times are UTC: many chances from early morning Pacific. The first to start waits for 9:15.
+    - cron: "11,26,41,56 11-16 * * *"
   workflow_dispatch:
 permissions:
   actions: write
+concurrency:
+  group: daily
 jobs:
   update:
     runs-on: ubuntu-latest

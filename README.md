@@ -14,7 +14,7 @@ by each run. Without the secrets, the last saved rosters are used.
 
 - Every day at 9:15 AM Pacific (`daily.yml`).
 - Every 15 minutes on Friday, Saturday and Monday evenings (`show-night.yml`).
-- Hourly in the evening when GitHub runs the schedule on time (`scoreboard.yml`).
+- Up to every half hour otherwise (`scoreboard.yml`). GitHub skips many of these.
 - Whenever you press Run workflow on Scoreboard in the Actions tab.
 
 ## Change the champion
