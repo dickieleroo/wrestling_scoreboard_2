@@ -194,6 +194,9 @@ def main():
         try:
             page = rosters.fetch_league(league["url"].rsplit("/", 1)[1])
             found, trades = rosters.parse(page, today)
+            # The page can still list last season's trades, which have nothing to do with these rosters
+            trades = [t for t in trades if t["date"] is None or t["date"].isoformat() >= league["draft"][:10]]
+            save("moves.json", rosters.add_moves(load("moves.json", []), found, trades, today))
             config["teams"] = rosters.merge(config["teams"], found, trades, shows.values(), today)
             save("rosters.json", config)
         except (ValueError, OSError) as e:  # keep the last known rosters
@@ -214,6 +217,7 @@ def main():
     save("shows.json", shows)
 
     new = {"league": league, **score(league, teams, shows)}
+    new["moves"] = load("moves.json", [])[:15]
     add_wrestlers(new, teams, wrestlers["now"], wrestlers["before"])
     old = load("league.json", {})
     if {k: old.get(k) for k in new} != new:

@@ -62,6 +62,17 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rosters.parse(bad, date(2027, 1, 4))
 
+    def test_moves_history_grows_without_repeats(self):
+        today = date(2027, 1, 12)
+        teams, trades = rosters.parse(page(FINN, TRADE.format("Jan 9 (3 days ago)")), today)
+        first = rosters.add_moves([], teams, trades, today)
+        self.assertEqual(first, [{"date": "2027-01-09", "team": "27714", "dropped": "Otis", "added": "Finn Bálor"}])
+        self.assertEqual(rosters.add_moves(first, teams, trades, today), first)
+        _, undated = rosters.parse(page(FINN, TRADE.format("Yesterday")), today)
+        self.assertEqual(rosters.add_moves(first, teams, undated, today), first)
+        self.assertEqual(rosters.add_moves(first, teams, [], today), first)
+        self.assertNotIn("Someone", str(first))
+
 
 if __name__ == "__main__":
     unittest.main()

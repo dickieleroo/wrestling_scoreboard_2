@@ -65,8 +65,23 @@ def parse(page, today):
         team, pair = re.search(r"(?is)<strong>(.*?)</strong>", item), wrestlers_in(item)
         if team and len(pair) == 2:
             trades.append({"team": text(team[1]), "date": trade_date(text(item), today),
-                           "out": pair[0]["slug"], "in": pair[1]["slug"]})
+                           "out": pair[0]["slug"], "in": pair[1]["slug"],
+                           "dropped": pair[0]["name"], "added": pair[1]["name"]})
     return teams, trades
+
+
+def add_moves(saved, teams, trades, today):
+    """Add new trades to our own history, newest first. The league page lists only the latest ten."""
+    ids = {t["name"]: t["id"] for t in teams}
+    fresh = []
+    for t in trades:
+        if t["team"] not in ids:
+            continue
+        move = {"date": (t["date"] or today).isoformat(), "team": ids[t["team"]], "dropped": t["dropped"], "added": t["added"]}
+        known = [m for m in saved if all(m[k] == move[k] for k in ("team", "dropped", "added"))]
+        if move not in saved and not (known and t["date"] is None):
+            fresh.append(move)
+    return sorted(fresh + saved, key=lambda m: m["date"], reverse=True)
 
 
 def merge(saved, teams, trades, shows, today):

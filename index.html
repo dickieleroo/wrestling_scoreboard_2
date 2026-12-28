@@ -42,6 +42,7 @@ tbody tr{border-top:3px solid var(--deep)}
 nav{background:var(--deep);display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(0px,1vw,12px)}
 nav a{padding:12px clamp(8px,2.6vw,16px);color:#fff;text-decoration:none;border-bottom:5px solid #0000}nav a[aria-current]{color:var(--gold);border-color:var(--gold)}
 #rank tbody tr{cursor:pointer}#rank td a{color:inherit;display:inline-block;padding:4px 0;margin-right:8px}#rank tbody tr:not(.first):hover{background:#2438c4}
+#moves{list-style:none;margin:0;padding:0}#moves li{border-top:3px solid var(--mat);padding:10px 0}#moves time{float:right;margin-left:12px;color:#c9d2ff}#moves b{font-weight:400;color:var(--gold)}#showsec tbody tr{border-color:var(--deep)}#showsec .name{background:var(--mat)}
 .fa{color:var(--gold)}
 small{display:block;font-size:20px;color:#c9d2ff}.gone{opacity:.7}
 .tools{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.tools label{flex:1 1 200px}
@@ -85,7 +86,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <section id="msg" class="in"><h2 id="msgh">Loading</h2><p id="clock" class="big" hidden></p><p id="msgp"></p></section>
 <div id="board" hidden>
 <section class="in"><h2>Leaderboard</h2><p>Choose a team to see its roster.</p><p id="note" hidden></p><table id="rank"><thead><tr><th>#</th><th>Team</th><th class="n">Last show</th><th class="n">Total</th></tr></thead><tbody></tbody></table></section>
-<section class="dark" id="showsec"><div class="in"><h2>Points by show</h2><div class="scroll" tabindex="0" role="region" aria-label="Points by show"><table id="shows"></table></div></div></section>
+<section class="dark" id="movesec"><div class="in"><h2>Recent transactions</h2><ul id="moves"></ul></div></section>
+<section id="showsec"><div class="in"><h2>Points by show</h2><div class="scroll" tabindex="0" role="region" aria-label="Points by show"><table id="shows"></table></div></div></section>
 </div></div>
 <section id="team" class="in" hidden><h2 id="tname"></h2><p id="tinfo"></p>
 <table><thead><tr><th>Wrestler</th><th class="n">Season</th><th class="n">Last season</th></tr></thead><tbody id="troster"></tbody></table>
@@ -124,6 +126,8 @@ function show(d){
   const T=d.teams.map(t=>({...t,total:t.points??S.reduce((n,s)=>n+(s.scores[t.name]??0),0)})).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
   $('rank').tBodies[0].innerHTML=T.map(t=>{const r=1+T.filter(x=>x.total>t.total).length;
     return `<tr data-h="#team-${esc(t.id)}" class="${r==1&&t.total>0?'first':''}"><td>${T[0].total>0?r:'-'}</td><td><a href="#team-${esc(t.id)}">${esc(t.name)}</a>${t.name==L.champion?' <span class="ch">Champion</span>':''}</td><td class="n">${esc(last?.scores[t.name]??'-')}</td><td class="n">${esc(t.total)}</td></tr>`}).join('');
+  const names=new Map(T.map(t=>[String(t.id),t.name]));
+  $('moves').innerHTML=(d.moves??[]).filter(m=>names.has(String(m.team))).map(m=>`<li><time datetime="${esc(m.date)}">${esc(day(m.date))}</time><a href="#team-${esc(m.team)}">${esc(names.get(String(m.team)))}</a><br>Added <b>${esc(m.added)}</b>, dropped ${esc(m.dropped)}</li>`).join('')||'<li>No moves since the draft.</li>';
   $('showsec').hidden=!S.length;
   $('shows').innerHTML=`<thead><tr><th class="name">Team</th>${S.map(s=>`<th class="n">${esc(s.name)}<br>${esc(day(s.date))}</th>`).join('')}</tr></thead><tbody>${T.map(t=>`<tr><td class="name">${esc(t.name)}</td>${S.map(s=>`<td class="n">${esc(s.scores[t.name]??'-')}</td>`).join('')}</tr>`).join('')}</tbody>`;
   // Only offer brands that still have someone available

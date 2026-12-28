@@ -216,5 +216,19 @@
    "points": 13,
    "previous": 60
   }
+ ],
+ "moves": [
+  {
+   "date": "2027-01-09",
+   "team": "demo2",
+   "dropped": "Wrestler S",
+   "added": "Wrestler D"
+  },
+  {
+   "date": "2027-01-05",
+   "team": "demo5",
+   "dropped": "Wrestler T",
+   "added": "Wrestler O"
+  }
  ]
 }
