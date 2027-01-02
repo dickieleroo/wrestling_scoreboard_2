@@ -127,7 +127,7 @@
   },
   "carmelo-hayes": {
    "name": "Carmelo Hayes",
-   "brand": "SmackDown",
+   "brand": "RAW",
    "points": 0
   },
   "chad-gable": {
@@ -167,7 +167,7 @@
   },
   "cruz-montana": {
    "name": "Cruz Montana",
-   "brand": "NXT",
+   "brand": "RAW",
    "points": 0
   },
   "dalys": {
@@ -533,6 +533,11 @@
   "naomi": {
    "name": "Naomi",
    "brand": "RAW",
+   "points": 0
+  },
+  "naraku": {
+   "name": "Naraku",
+   "brand": "NXT",
    "points": 0
   },
   "nathan-frazer": {

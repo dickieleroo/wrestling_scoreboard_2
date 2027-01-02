@@ -84,7 +84,7 @@
     {
      "name": "Cruz Montana",
      "points": 0,
-     "brand": "NXT",
+     "brand": "RAW",
      "season": 0,
      "previous": 178
     },
@@ -161,7 +161,7 @@
     {
      "name": "Carmelo Hayes",
      "points": 0,
-     "brand": "SmackDown",
+     "brand": "RAW",
      "season": 0,
      "previous": 245
     },
@@ -929,6 +929,12 @@
   {
    "name": "Naomi",
    "brand": "RAW",
+   "points": 0,
+   "previous": 0
+  },
+  {
+   "name": "Naraku",
+   "brand": "NXT",
    "points": 0,
    "previous": 0
   },
